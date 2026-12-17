@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="web/src/prism-icon.png" width="160"
+       alt="PRISM icon: on a red-to-purple gradient circle, a white line drawing of a laptop whose screen shows a person presenting beside a graduation cap and a bulleted list" />
+</p>
+
 # PRISM — Paced, Responsive, Inclusive, Shareable Modules
 
 PRISM builds short, narrated, hand-sketched explainer lessons — the kind with
