@@ -1,0 +1,103 @@
+:root{color-scheme:light;
+  --bg:#ffffff;--surface:#f3f5fa;--ink:#0b1533;--ink-soft:#414a66;--line:#c9d1e3;
+  --brand-1:#001E62;--brand-2:#1b3f94;--brand-3:#D50032;--on-brand:#ffffff;--accent:#001E62;
+  --rf:#001E62;--pn:#D50032;--ok:#1A6B32;--no:#B10000;--ok-bg:#E8F4EB;--no-bg:#FBECEC}
+html[data-palette="cvd"]{--rf:#00456e;--pn:#8a3d00}
+html[data-palette="mono"]{--rf:#1f1f1f;--pn:#3d3d3d}
+html[data-palette="hc"]{color-scheme:dark;--rf:#ffe500;--pn:#ffe500}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+header.top{background:var(--brand-1);color:var(--on-brand);padding:1.6rem max(5vw,16px);border-bottom:.5rem solid var(--pn)}
+header.top h1{margin:0;font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.08;text-wrap:balance}
+header.top p{margin:.5rem 0 0;max-width:68ch}
+main{max-width:1240px;margin:0 auto;padding:1.5rem max(4vw,16px) 6rem}
+.player{background:var(--surface);border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+#stage{display:block;width:100%;aspect-ratio:16/9;background:var(--bg)}
+#stage text{font-family:Arial,Helvetica,sans-serif;letter-spacing:normal;word-spacing:normal}
+#cap{min-height:3.6em;padding:.75rem 1.25rem;background:var(--brand-1);color:var(--on-brand);border-top:2px solid var(--ink);font-size:clamp(1.0625rem,2vw,1.375rem);line-height:1.4;text-align:center;display:flex;align-items:center;justify-content:center}
+#cap[hidden],#stageWrap[hidden],#quiz[hidden]{display:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:.75rem 1rem;border-top:2px solid var(--ink)}
+main button,.file{font:inherit;font-size:1rem;min-height:44px;padding:.5rem 1rem;border-radius:10px;border:2px solid var(--accent);background:var(--bg);color:var(--ink);cursor:pointer}
+main button.main{background:var(--brand-1);color:var(--on-brand);min-width:6.9rem;font-weight:bold}
+main button:disabled{opacity:.55;cursor:not-allowed}
+.file:focus-within{outline:3px solid var(--focus,#0b1533);outline-offset:3px}
+#scrub{flex:1 1 220px;accent-color:var(--accent);height:44px}
+#time{font-variant-numeric:tabular-nums;white-space:nowrap}
+label.chk{display:flex;gap:.5rem;align-items:center;min-height:44px}
+label.chk input{width:1.4rem;height:1.4rem;accent-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;margin-top:1.75rem}
+h2{font-size:1.625rem;margin:0 0 .75rem;line-height:1.2;text-wrap:balance}
+ol.ch{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+ol.ch button{width:100%;text-align:left;border-color:var(--line);display:flex;gap:.75rem;align-items:baseline}
+ol.ch button[aria-current=true]{border-color:var(--accent);background:var(--surface);font-weight:bold}
+ol.ch .n{color:var(--ink-soft);width:2.2em;flex:none}
+ol.ch .tag{margin-left:auto;flex:none;font-size:.82rem;font-weight:normal;color:var(--ink-soft);white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.25rem}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file{display:inline-flex;align-items:center;position:relative}
+.note{color:var(--ink-soft);font-size:.94rem}
+#status{margin-top:.6rem}
+.tr{margin-top:1.75rem}
+.tr section{border-top:1px solid var(--line);padding:.9rem 0}
+.tr h3{margin:0 0 .4rem;font-size:1.19rem}
+.tr .vis{color:var(--ink-soft);margin:.4rem 0 0}
+kbd{border:1px solid var(--ink-soft);border-radius:4px;padding:0 5px;font:inherit;font-size:.88rem}
+/* check-in quiz: takes the stage's place while it is open */
+#quiz{background:var(--bg);padding:clamp(1rem,3vw,2rem);border-top:.5rem solid var(--pn)}
+#quiz .eyebrow{margin:0;font-weight:bold;color:var(--rf);font-size:1rem}
+#quiz h2{margin:.25rem 0 1rem;font-size:clamp(1.25rem,2.4vw,1.6rem);max-width:60ch}
+#quiz fieldset{border:0;padding:0;margin:0;display:grid;gap:.6rem;max-width:60rem}
+#quiz legend{padding:0;margin:0 0 .6rem;color:var(--ink-soft)}
+#quiz .opt{display:flex;gap:.75rem;align-items:flex-start;min-height:48px;padding:.7rem .9rem;border:2px solid var(--ink-soft);border-radius:10px;background:var(--bg);cursor:pointer;line-height:1.4}
+#quiz .opt:has(input:checked){border-color:var(--accent);background:var(--surface);box-shadow:inset .35rem 0 0 var(--accent)}
+#quiz .opt input{flex:none;width:1.35rem;height:1.35rem;margin-top:.1rem;accent-color:var(--accent)}
+#quiz .acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+#fb{margin-top:1rem;max-width:60rem}
+#fb .box{border:2px solid var(--ink);border-left-width:.6rem;border-radius:10px;padding:.8rem 1rem;background:var(--surface)}
+#fb .box.good{border-color:var(--ok)}#fb .box.bad{border-color:var(--no)}
+.box.good{background:var(--ok-bg,var(--surface))!important}.box.bad{background:var(--no-bg,var(--surface))!important}
+.box.good>strong,.box.good>p>strong:first-child{color:var(--ok)}.box.bad>strong,.box.bad>p>strong:first-child{color:var(--no)}
+#quiz .opt.right{border-color:var(--ok);box-shadow:inset .35rem 0 0 var(--ok);background:var(--ok-bg,var(--surface))}
+#quiz .opt.wrong{border-color:var(--no);box-shadow:inset .35rem 0 0 var(--no);background:var(--no-bg,var(--surface))}
+#quiz .opt .mk{font-weight:bold;margin-left:auto;white-space:nowrap}#quiz .opt.right .mk{color:var(--ok)}#quiz .opt.wrong .mk{color:var(--no)}
+#fb strong{display:block;margin-bottom:.2rem}
+#fb p{margin:0}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+/* stage animation system: every element plays at its delay minus the scene offset */
+#stage .a{animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-fill-mode:both;animation-delay:calc(var(--d,0s) - var(--off,0s))}
+#stage .fu{animation-name:fu}#stage .fd{animation-name:fd}
+#stage .pop{animation-name:pop;transform-box:fill-box;transform-origin:center}
+#stage .sl{animation-name:sl;animation-duration:.8s}
+#stage .dr{animation-name:dr;animation-duration:.8s;stroke-dasharray:1}
+#stage .nd{animation-name:nd;animation-duration:1.6s;animation-timing-function:ease-in-out;transform-box:view-box}
+#stage .wd{animation-name:wd;animation-duration:8s;animation-timing-function:ease-in-out;transform-box:view-box}
+#stage .mv{animation-name:mv;animation-duration:1.2s;animation-timing-function:ease-in-out}
+#stage .x{animation:out .5s ease-in both;animation-delay:calc(var(--d,0s) - var(--off,0s))}
+#stage .rise{animation:rise 3s ease-in-out infinite}
+#stage.paused *{animation-play-state:paused!important}
+@keyframes fu{from{opacity:0;transform:translateY(24px)}}
+@keyframes fd{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+@keyframes sl{from{opacity:0;transform:translateX(var(--sx,-60px))}}
+@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes nd{from{transform:rotate(var(--a0))}to{transform:rotate(var(--a1))}}
+@keyframes wd{0%{transform:rotate(var(--a0))}30%{transform:rotate(var(--a1))}55%{transform:rotate(var(--a2))}80%,100%{transform:rotate(var(--a3))}}
+@keyframes mv{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+@keyframes out{to{opacity:0}}
+@keyframes rise{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-16px);opacity:1}}
+@keyframes jp{0%,99%{transform:rotate(var(--a0))}100%{transform:rotate(var(--a1))}}
+@keyframes jm{0%,99%{transform:translate(0,0)}100%{transform:translate(var(--dx),var(--dy))}}
+/* reduced motion (device setting or the Display settings button): things appear in place, nothing travels */
+@media (prefers-reduced-motion:reduce){
+  html[data-motion="auto"] #stage :is(.fu,.pop,.sl,.dr){animation-name:fd}
+  html[data-motion="auto"] #stage .nd{animation-name:jp}
+  html[data-motion="auto"] #stage .mv{animation-name:jm}
+  html[data-motion="auto"] #stage :is(.wd,.rise){animation:none}
+}
+html[data-motion="none"] #stage :is(.fu,.pop,.sl,.dr){animation-name:fd;animation-duration:.01s}
+html[data-motion="none"] #stage .x{animation-duration:.01s}
+html[data-motion="none"] #stage .nd{animation-name:jp}
+html[data-motion="none"] #stage .mv{animation-name:jm}
+html[data-motion="none"] #stage :is(.wd,.rise){animation:none}
+html[data-motion="slow"] #stage :is(.fu,.fd,.pop,.sl,.dr){animation-duration:1.4s}
+html[data-motion="slow"] #stage .rise{animation-duration:9s}

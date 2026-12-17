@@ -1,0 +1,12 @@
+LICENSE PLACEHOLDER: choose a license before making this repository public.
+
+Until a license is added here, no one else has permission to reuse, change, or
+share this code, even though they can see it.
+
+Common choices:
+  - Code (pipeline/, run.py):         MIT or Apache-2.0
+  - Lesson content (modules/*):        CC BY 4.0 or CC BY-NC-SA 4.0
+
+If code and content get different licenses, say so here and add a LICENSE file
+inside modules/. Third-party pieces keep their own licenses; see
+THIRD_PARTY_NOTICES.md.

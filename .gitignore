@@ -1,0 +1,23 @@
+# app
+node_modules/
+server/dist/
+web/dist/
+*.log
+.DS_Store
+
+# engine — regenerated or downloaded, never committed
+engine/build/
+engine/.venv/
+engine/node_modules/
+engine/package-lock.json
+engine/models/*
+!engine/models/README.md
+engine/assets/fonts/*
+!engine/assets/fonts/README.md
+
+# local state
+.vox/
+
+# wizard artifacts that regenerate (state file project.json IS committed)
+engine/modules/*/.wizard/shots/
+engine/modules/*/.wizard/_candidate_draw.js

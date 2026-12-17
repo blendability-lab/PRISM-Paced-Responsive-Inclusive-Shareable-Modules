@@ -1,0 +1,8 @@
+# Narration (Kokoro-82M through ONNX Runtime; runs on CPU)
+kokoro-onnx>=0.4
+soundfile>=0.12
+numpy>=1.26
+# Quick notes (Word)
+python-docx>=1.1
+# Tests (end-to-end, accessibility, screenshots)
+playwright>=1.45

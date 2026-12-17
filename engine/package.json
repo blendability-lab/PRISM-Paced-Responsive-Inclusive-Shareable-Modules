@@ -1,0 +1,8 @@
+{
+  "name": "explainer-pipeline-tests",
+  "private": true,
+  "description": "Test-only dependency: axe-core, injected into the built lesson by pipeline/test/e2e.py",
+  "devDependencies": {
+    "axe-core": "^4.10.0"
+  }
+}

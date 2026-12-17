@@ -1,0 +1,41 @@
+# Build output: every lesson is rebuilt from source
+build/
+dist/
+out/
+
+# Voice model files (large; download them, see README)
+models/*
+!models/README.md
+
+# Fonts are fetched, not committed, until their license file is added (see assets/fonts/README.md)
+assets/fonts/*
+!assets/fonts/README.md
+
+# Generated audio, captions, packages, screenshots
+*.mp3
+*.wav
+*.zip
+*.png
+narr.json
+clips.json
+data.json
+meta.json
+_test.html
+
+# Local settings and secrets
+.env
+config.local.json
+
+# Python and Node
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+package-lock.json
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

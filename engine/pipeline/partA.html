@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="brand" data-motion="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Reinforcement and Punishment Explainer</title>
+<style>
+/* VOICE: warm, clear teaching voice; one idea per scene.
+   IDEA: a narrated sketchbook lesson that keeps returning to one map, the 2x2 grid, and stops to check understanding.
+   PICTURE: a 16:9 page of hand-drawn line sketches, a probability dial, and the grid filling in scene by scene.
+   COLOUR and TYPE: UIC Navy Pier Blue #001E62 for reinforcement, Fire Engine Red #D50032 for punishment, on white; Arial.
+   LAYOUT: stage first, captions under it, controls, then lesson parts, take-it-with-you downloads, voiceover loader and transcript. Check-ins take the stage's place. */
+@@CSS_ORIG@@
+/* ---------- v2 additions ---------- */
+.skip{position:absolute;left:-999px;top:0;background:var(--bg);color:var(--ink);padding:.6rem 1rem;border:3px solid var(--accent);z-index:100;font-weight:bold}
+.skip:focus{left:1rem;top:1rem}
+main a{color:var(--brand-1);text-underline-offset:.18em}
+html[data-palette="hc"] main a{color:var(--accent)}
+.ctrl select{font:inherit;font-size:1rem;min-height:44px;padding:.4rem .6rem;border-radius:10px;border:2px solid var(--accent);background:var(--bg);color:var(--ink)}
+.ctrl label.sel{display:flex;gap:.5rem;align-items:center;min-height:44px;font-weight:bold}
+.ctrl .grow{flex:1 1 auto}
+#prog{font-weight:bold}
+#scormNote{margin:0}
+main button[aria-disabled=true]{opacity:.62;cursor:not-allowed;border-style:dashed}
+#quiz .opt .ltr{flex:none;font-weight:bold;min-width:1.4em}
+#fbActs{margin-top:.75rem}
+#fbActs:empty{display:none}
+#quiz .listen{border-color:var(--ink-soft)}
+.parts{list-style:none;padding:0;margin:0;display:grid;gap:1rem}
+.parts>li{border:2px solid var(--line);border-radius:12px;padding:.75rem}
+.parts>li.now{border-color:var(--accent)}
+.parts h3{margin:0 0 .5rem;font-size:1.1rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline}
+.parts .st,.scen .st{font-size:.85rem;font-weight:bold;padding:.1rem .55rem;border-radius:999px;border:2px solid var(--ink-soft);color:var(--ink)}
+.parts .st.done,.scen .st.done{border-color:var(--ok);color:var(--ok)}
+.parts .st.locked{border-style:dashed;color:var(--ink-soft)}
+html[data-palette="hc"] .parts .st,.scen .st{color:var(--accent);border-color:var(--accent)}
+.dl{list-style:none;padding:0;margin:0;display:grid;gap:.75rem}
+.dl a{font-weight:bold;font-size:1.05rem}
+.dl p{margin:.15rem 0 0;color:var(--ink-soft);font-size:.94rem}
+.stack{display:grid;gap:1.5rem;align-content:start}
+#summary{margin-top:1rem}
+/* Part 7: apply it. Highlights use UIC Navy and Red tints plus a different underline style and a written label, so color is never the only cue. */
+.applyc{background:var(--bg);padding:clamp(1rem,3vw,2rem);border-top:.5rem solid var(--pn)}
+.applyc[hidden],.replay[hidden]{display:none}
+.applyc>h2{margin-top:0}
+.replay{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:0;padding:.6rem 1rem;background:var(--bg);border-top:2px solid var(--line)}
+.seeagain{margin-top:.5rem}
+.applyc h3{font-size:1.3rem;margin:1.5rem 0 .5rem}
+.applyc h4{font-size:1.1rem;margin:0 0 .5rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline}
+.scn{font-size:1.125rem;line-height:1.9;max-width:62ch;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
+.hl{color:var(--ink);padding:.05em .15em;border-radius:3px;text-decoration-thickness:.14em;text-underline-offset:.24em;text-decoration-skip-ink:none}
+.hl-b{background:#e6eaf3;text-decoration-line:underline;text-decoration-style:solid;text-decoration-color:var(--brand-1)}
+.hl-c{background:#fbe5ea;text-decoration-line:underline;text-decoration-style:dashed;text-decoration-color:var(--brand-3)}
+.hl-e{background:#eef0f5;text-decoration-line:underline;text-decoration-style:double;text-decoration-color:var(--brand-1);text-decoration-thickness:.2em;font-weight:bold}
+.hl-tag{font-size:.82em;font-weight:bold;color:var(--ink-soft);white-space:nowrap}
+html[data-palette="cvd"] .hl-c{background:#f6e8dc}
+html[data-palette="mono"] :is(.hl-b,.hl-c,.hl-e){background:#ececec}
+html[data-palette="hc"] .hl{background:transparent;color:var(--accent);text-decoration-color:var(--accent)}
+html[data-palette="hc"] .hl-tag{color:var(--ink)}
+.key{padding-left:1.2rem;margin:.5rem 0 1rem}.key li{margin:.35rem 0}
+.steps{padding-left:1.4rem}.steps li{margin:.45rem 0}
+.scen{border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem}
+.scen fieldset{border:0;padding:0;margin:.75rem 0 0;display:grid;gap:.5rem;max-width:40rem}
+.scen legend{font-weight:bold;margin-bottom:.4rem}
+.scen .opt{display:flex;gap:.75rem;align-items:center;min-height:48px;padding:.5rem .9rem;border:2px solid var(--ink-soft);border-radius:10px;background:var(--bg);cursor:pointer}
+.scen .opt:has(input:checked){border-color:var(--accent);box-shadow:inset .35rem 0 0 var(--accent)}
+.scen .opt input{width:1.35rem;height:1.35rem;accent-color:var(--accent)}
+.scen .acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.75rem}
+.scen .fb{margin-top:.75rem;max-width:62rem}
+.scen .fb .box{border:2px solid var(--ink);border-left-width:.6rem;border-radius:10px;padding:.8rem 1rem;background:var(--surface)}
+.scen .fb .box.good{border-color:var(--ok)}.scen .fb .box.bad{border-color:var(--no)}
+.scen .fb p{margin:.3rem 0}
+/* Part 8: practice lab */
+.lab{border-top:1px solid var(--line);padding-top:1rem;margin-top:1.25rem}
+.lab h3{display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline}
+.lab .st,.lab h3 .st{font-size:.85rem;font-weight:bold;padding:.1rem .55rem;border-radius:999px;border:2px solid var(--ink-soft)}
+.lab .st.done{border-color:var(--ok);color:var(--ok)}
+.lab .fb{margin-top:.75rem}.lab .lx{margin-top:.75rem}
+.lab .box{border:2px solid var(--ink);border-left-width:.6rem;border-radius:10px;padding:.8rem 1rem;background:var(--surface);max-width:62rem}
+.lab .box.good{border-color:var(--ok)}.lab .box.bad{border-color:var(--no)}.lab .box p{margin:.3rem 0}
+.lab .acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.75rem}
+.pool{display:flex;flex-wrap:wrap;gap:.6rem;margin:.5rem 0 1rem}
+main button.dcard{max-width:22rem;text-align:left;border:2px solid var(--brand-1);background:var(--bg);touch-action:none;line-height:1.35}
+main button.dcard[aria-pressed=true]{outline:4px solid var(--brand-3);outline-offset:2px;box-shadow:inset .4rem 0 0 var(--brand-3)}
+main button.dcard[aria-pressed=true]::before{content:"Selected: ";font-weight:bold}
+main button.dcard:disabled,.lab select:disabled,.lab fieldset:disabled{opacity:1;color:var(--ink);cursor:default}
+main button.dcard.dragging{position:relative;z-index:20;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.sgrid{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:.6rem;align-items:stretch}
+.sgrid .ax{align-self:end;text-align:center}.sgrid .ay{align-self:center;text-align:right}
+.scell{border:3px dashed var(--ink-soft);border-radius:12px;padding:.6rem;display:grid;gap:.5rem;align-content:start;min-height:9rem;background:var(--surface)}
+.scell.over{border-style:solid;border-color:var(--brand-3)}
+.scell .cl{margin:0;font-weight:bold;color:var(--brand-1)}
+html[data-palette="hc"] .scell .cl{color:var(--accent)}
+.scell .dcard{max-width:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:.75rem}
+.lab fieldset{border:2px solid var(--line);border-radius:10px;padding:.6rem .9rem;margin:0}
+.lab legend{font-weight:bold;padding:0 .3rem}
+.lab .opt{display:flex;gap:.6rem;align-items:center;min-height:44px;cursor:pointer}
+.lab .opt input{width:1.3rem;height:1.3rem;accent-color:var(--accent)}
+.built{font-size:1.15rem;margin:.75rem 0 0}
+.mwrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(9rem,13rem);gap:0 5rem;align-items:center}
+.mlist{margin:0;padding-left:1.4rem;display:grid;gap:.9rem}
+.mrow label{display:block;margin-bottom:.3rem}
+.mrow select{font:inherit;min-height:44px;border:2px solid var(--accent);border-radius:10px;padding:.3rem .5rem;background:var(--bg);color:var(--ink);max-width:100%}
+.mterms{list-style:none;margin:0;padding:0;display:grid;gap:1.4rem}
+.mterms li{border:2px solid var(--brand-1);border-radius:10px;padding:.5rem .7rem;font-weight:bold;background:var(--surface)}
+.mlines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+@media(max-width:700px){.mwrap{grid-template-columns:minmax(0,1fr)}.mterms,.mlines{display:none}.sgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sgrid>span,.sgrid .ay{display:none}}
+main button.chunk{display:inline;min-height:44px;padding:.15rem .4rem;margin:.1rem 0;border:2px dashed var(--brand-1);border-radius:8px;background:var(--bg);font-size:inherit;line-height:1.6}
+main button.chunk[aria-pressed=true]{border-style:solid;background:#e6eaf3;font-weight:bold}
+main button.chunk[aria-pressed=true]::after{content:" (selected)";font-size:.8em}
+html[data-palette="hc"] main button.chunk[aria-pressed=true]{background:var(--bg);color:var(--accent)}
+.gitem{margin-top:1rem}.gitem h4{margin:0 0 .3rem;font-size:1.05rem}
+.gsvg{display:block;width:100%;max-width:560px;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.gitem table{border-collapse:collapse;margin-top:.5rem}.gitem caption{text-align:left;font-weight:bold;padding-bottom:.3rem}
+.gitem th,.gitem td{border:1px solid var(--line);padding:.3rem .7rem;text-align:left}.gitem td:last-child{text-align:right}
+main .tbtn{margin-top:.5rem}
+b.sym{font-weight:900;-webkit-text-stroke:.04em currentColor}
+.next7{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1rem}
+@media print{.ctrl,#stageWrap,#cap,#quiz,.skip{display:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#lesson">Skip to the lesson</a>
+<header class="top">
+  <h1>Reinforcement and Punishment</h1>
+  <p>A narrated explainer. It has six short parts, and each part ends with a check-in. Parts unlock in order. Then Part 7 asks you to apply what you learned to real-life scenarios, and Part 8 is a practice lab. Once you finish the six check-ins, you can jump to any scene.</p>
+</header>
+<main>
+  <div id="a11yHost"></div>
+  <div class="player" id="lesson" tabindex="-1" role="region" aria-label="Lesson player">
+    <div id="stageWrap"><svg id="stage" class="paused" viewBox="0 0 1600 900" role="img" aria-labelledby="stageLbl"><title id="stageLbl">Scene 1</title></svg></div>
+    <div id="cap"></div>
+    <section id="quiz" aria-labelledby="quizQ" hidden></section>
+    <section id="apply" class="applyc act" hidden aria-labelledby="apH">
+      <h2 id="apH" tabindex="-1">Part 7: Apply it to real life</h2>
+      <div id="applyBody"></div>
+    </section>
+
+    <section id="lab" class="applyc act" hidden aria-labelledby="labH">
+      <h2 id="labH" tabindex="-1">Part 8: Practice lab</h2>
+      <div id="labBody"></div>
+    </section>
+    <p id="replayBar" class="replay" hidden><span id="replayMsg"></span> <button type="button" id="replayBack" class="main">Back to the activity</button></p>
+    <div class="ctrl">
+      <button id="play" class="main" type="button">Play</button>
+      <button id="prev" type="button" aria-label="Previous scene">Previous</button>
+      <button id="next" type="button" aria-label="Next scene">Next</button>
+      <input id="scrub" type="range" min="0" max="100" step="0.1" value="0" aria-label="Video position">
+      <span id="time">0:00 / 0:00</span>
+      <label class="chk"><input id="cc" type="checkbox" checked> Captions</label>
+    </div>
+    <div class="ctrl">
+      <label class="sel" for="speed">Speed
+        <select id="speed">
+          <option value="0.5">0.5x</option>
+          <option value="1" selected>1x (normal)</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2x</option>
+          <option value="3">3x</option>
+        </select>
+      </label>
+      <label class="chk"><input id="ad" type="checkbox"> Audio description</label>
+      <label class="chk"><input id="readQ" type="checkbox"> Read check-ins aloud</label>
+      <label class="chk"><input id="keys" type="checkbox" checked> Keyboard shortcuts</label>
+    </div>
+    <div class="ctrl">
+      <span id="prog" role="status">Check-ins: 0 of 6 complete</span>
+      <span class="grow"></span>
+      <button id="resetQ" type="button">Start over</button>
+    </div>
+  </div>
+  <p class="note">Shortcuts: <kbd>K</kbd> play or pause, <kbd>Left</kbd> and <kbd>Right</kbd> arrows change scene, <kbd>C</kbd> captions. Untick Keyboard shortcuts to turn them off. Audio description reads what is on screen before each scene. Read check-ins aloud plays each question and its feedback in the same voice as the narration. Speed changes the narration, the voice and the animation together.</p>
+  <p id="scormNote" class="note" hidden></p>
+  <div id="live" class="sr-only" aria-live="polite"></div>
+
+  <div class="grid2">
+    <div>
+      <h2>Lesson parts</h2>
+      <p class="note">Finish each part and its check-in to unlock the next one. Locked scenes are marked Locked.</p>
+      <ol class="parts" id="chapters"></ol>
+    </div>
+    <div class="stack">
+      <section class="card" aria-labelledby="dlH">
+        <h2 id="dlH">Take it with you</h2>
+        <ul class="dl">
+          <li><a href="downloads/Explainer_Quick_Notes.docx" download>Quick notes (Word)</a><p>The 2 by 2 map, the examples, common mix-ups, and how to name a process. Easy to edit, enlarge, or add your own notes to.</p></li>
+          <li><a href="downloads/Explainer_Quick_Notes.pdf" download>Quick notes (PDF, 2 pages)</a><p>The same notes, tagged for screen readers and ready to print.</p></li>
+          <li><a href="narration.mp3" download="Explainer_Audio.mp3">Audio only (MP3, 3 minutes 2 seconds)</a><p>The narration, to play on your phone later. The check-in questions are not in the audio.</p></li>
+          <li><a href="downloads/Explainer_Captions.srt" download>Captions (SRT)</a><p>Timed captions that match the MP3. Most video and audio players can load them.</p></li>
+          <li><a href="downloads/Explainer_Text_Version.md" download>Text version (Markdown)</a><p>The full script, what is on screen in each scene, the check-in questions, and the Part 7 scenarios, with clear headings for a screen reader.</p></li>
+        </ul>
+      </section>
+      <section class="card" aria-labelledby="voH">
+        <h2 id="voH">Voiceover</h2>
+        <p>The explainer plays with a built-in synthetic narration of the script, timed line by line. To use a different recording, load it here and the scenes stretch to fit it.</p>
+        <label class="file"><input id="aud" type="file" accept="audio/*">Load voiceover audio</label>
+        <button id="builtin" type="button" hidden>Use built-in narration</button>
+        <p id="status" class="note">Playing the built-in narration (synthetic voice). Load a recording to replace it.</p>
+        <audio id="audio" preload="metadata"></audio>
+        <audio id="voice" preload="none"></audio>
+      </section>
+    </div>
+  </div>
+
+  <div class="tr">
+    <h2>Transcript and scene descriptions</h2>
+    <div id="transcript"></div>
+  </div>
+</main>
+<script>
+{

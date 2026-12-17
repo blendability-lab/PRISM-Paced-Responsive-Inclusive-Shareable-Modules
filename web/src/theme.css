@@ -1,0 +1,235 @@
+/* PRISM — Mycelium Filament theme (palette mirrors Atrium's
+   filament.css so the app reads as native inside the Atrium webview).
+   Brand hues are fills/borders/gradients only — never text on the dark ground;
+   lifted tints carry anything readable. Focus ring: 3px magenta-lift, never removed. */
+
+:root {
+  /* brand */
+  --magenta: #a23b84;
+  --indigo: #3a2b95;
+  --purple: #6f2fa6;
+  --magenta-lift: #ef9ad2;
+  --purple-lift: #c6a4f5;
+  --indigo-lift: #a3abf8;
+
+  /* ink */
+  --ink: #f4f0fb;
+  --ink-2: #cbc2dd;
+  --ink-3: #a79ebb;
+
+  /* surfaces */
+  --ground: #05040f;
+  --tile: rgba(10, 7, 24, 0.82);
+  --tile-line: rgba(198, 164, 245, 0.26);
+  --tile-line-hover: rgba(239, 154, 210, 0.6);
+  --sub: rgba(198, 164, 245, 0.06);
+  --sub-line: rgba(198, 164, 245, 0.2);
+
+  /* semantic (icon + text, never color alone) */
+  --ok: #a9f0c8;
+  --ok-border: #7ee2a8;
+  --warn: #f7dca6;
+  --warn-border: #f2c66d;
+  --danger: #f3b8d3;
+  --danger-border: #e07aa8;
+
+  --r-tile: 10px;
+  --r-ctrl: 8px;
+  --grad-brand: linear-gradient(120deg, var(--magenta), var(--purple));
+  --font: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 3px solid var(--magenta-lift);
+  outline-offset: 2px;
+}
+
+a { color: var(--indigo-lift); }
+
+h1, h2, h3 { color: var(--ink); font-weight: 700; margin: 0 0 0.5rem; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1.05rem; }
+
+/* ---------- layout ---------- */
+.shell { display: flex; height: 100%; }
+
+.rail {
+  width: 220px;
+  flex: none;
+  background: rgba(5, 4, 15, 0.88);
+  border-right: 1px solid rgba(198, 164, 245, 0.18);
+  padding: 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.rail .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0.5rem 1rem;
+  font-weight: 700;
+}
+.rail .brand img { width: 34px; height: 34px; border-radius: 8px; }
+
+.rail a.nav {
+  display: block;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--r-ctrl);
+  color: var(--ink-2);
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.rail a.nav:hover { background: var(--sub); color: var(--ink); }
+.rail a.nav.active {
+  background: var(--sub);
+  border-color: var(--sub-line);
+  color: var(--ink);
+}
+
+.main { flex: 1; overflow: auto; padding: 1.5rem; }
+
+/* ---------- tiles + controls ---------- */
+.tile {
+  background: var(--tile);
+  border: 1px solid var(--tile-line);
+  border-radius: var(--r-tile);
+  padding: 1rem;
+}
+.tile:hover { border-color: var(--tile-line-hover); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+
+button, .btn {
+  font: inherit;
+  color: var(--ink);
+  background: var(--sub);
+  border: 1px solid var(--sub-line);
+  border-radius: var(--r-ctrl);
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button:hover, .btn:hover { border-color: var(--tile-line-hover); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+button.primary, .btn.primary {
+  background: var(--grad-brand);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 700;
+}
+
+button.danger { border-color: var(--danger-border); color: var(--danger); background: transparent; }
+
+input[type='text'], textarea, select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--sub);
+  border: 1px solid var(--sub-line);
+  border-radius: var(--r-ctrl);
+  padding: 0.45rem 0.6rem;
+  width: 100%;
+}
+textarea.code { font-family: ui-monospace, Menlo, monospace; font-size: 0.85rem; line-height: 1.4; }
+
+label { color: var(--ink-2); font-size: 0.9rem; }
+
+.muted { color: var(--ink-2); }
+.faint { color: var(--ink-3); font-size: 0.85rem; }
+
+.row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.spread { justify-content: space-between; }
+.stack { display: flex; flex-direction: column; gap: 1rem; }
+
+/* ---------- status ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--sub-line);
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+.pill.ok { color: var(--ok); border-color: var(--ok-border); }
+.pill.warn { color: var(--warn); border-color: var(--warn-border); }
+.pill.bad { color: var(--danger); border-color: var(--danger-border); }
+
+/* ---------- log pane ---------- */
+.log {
+  background: #0a0718;
+  border: 1px solid var(--sub-line);
+  border-radius: var(--r-ctrl);
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  padding: 0.75rem;
+  max-height: 420px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------- stage checklist ---------- */
+.stages { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.stage {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--sub-line);
+  font-size: 0.82rem;
+  color: var(--ink-3);
+}
+.stage.running { color: var(--warn); border-color: var(--warn-border); }
+.stage.ok { color: var(--ok); border-color: var(--ok-border); }
+.stage.fail { color: var(--danger); border-color: var(--danger-border); }
+
+/* ---------- tabs ---------- */
+.tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--sub-line); margin-bottom: 1rem; }
+.tabs button {
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-2);
+  padding: 0.5rem 0.9rem;
+}
+.tabs button[aria-selected='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--magenta-lift);
+  font-weight: 700;
+}
+
+.preview-frame {
+  width: 100%;
+  height: 72vh;
+  border: 1px solid var(--tile-line);
+  border-radius: var(--r-tile);
+  background: #fff;
+}
+
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; }
+.shots img { width: 100%; border-radius: var(--r-ctrl); border: 1px solid var(--sub-line); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .spin { animation: spin 1.2s linear infinite; display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+}
