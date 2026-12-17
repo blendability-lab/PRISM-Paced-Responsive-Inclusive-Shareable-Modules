@@ -28,7 +28,8 @@ export async function chat(opts: GenerateOptions): Promise<string> {
       format: opts.json ? 'json' : undefined,
       options: {
         temperature: opts.temperature ?? 0.6,
-        num_ctx: 16384
+        num_ctx: 16384,
+        num_predict: 8192
       }
     })
   })
@@ -142,7 +143,7 @@ export async function generateValidJson<T>(opts: {
     messages.push({ role: 'assistant', content: text.slice(0, 8000) })
     messages.push({
       role: 'user',
-      content: `That JSON has problems. Fix every one of them and reply with the complete corrected JSON only:\n${lastError}`
+      content: `That JSON has problems:\n${lastError}\n\nReply again with the COMPLETE corrected JSON — every required top-level key from the requested format, not just the fixed part. JSON only.`
     })
   }
   throw new Error(`Model output failed validation after ${retries + 1} attempts:\n${lastError}`)

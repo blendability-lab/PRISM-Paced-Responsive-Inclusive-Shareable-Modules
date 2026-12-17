@@ -141,13 +141,14 @@ The example lesson writes scenes like this:
 ${exampleScript.slice(2600, 5200)}
 ---
 
-Reply with JSON only:
+Reply with JSON only — BOTH top-level keys ("scenes" AND "checkin") are required:
 {"scenes": [{"title": "...", "onScreen": "...", "captions": ["...", "..."]}], "checkin": {"q": "...", "o": [["option", 1, "feedback"], ["option", 0, "feedback"]]}}`
     }
   ]
   const { value } = await generateValidJson({
     model: settingsModel(),
     messages,
+    temperature: 0.45,
     schema: PartScriptSchema,
     invariants: (p) => {
       const problems: string[] = []
