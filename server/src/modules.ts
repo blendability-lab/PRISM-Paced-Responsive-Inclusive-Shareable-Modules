@@ -130,7 +130,8 @@ export function createModule(slug: string, title: string): void {
           parts: [['This practice scenario is a placeholder until the lesson is written.', '']],
           opts: [
             ['Wait for the real content.', 1, 'Right — this scenario is a placeholder.', ''],
-            ['Treat this as finished.', 0, 'Not yet; the lesson is still a draft.', 'Wait for the real content.']
+            ['Treat this as finished.', 0, 'Not yet; the lesson is still a draft.', 'Wait for the real content.'],
+            ['Delete the module.', 0, 'No need — the wizard fills this in.', 'Wait for the real content.']
           ],
           lens: 'Placeholder.',
           four: ['Include: draft.', 'Track: draft.', 'Validate: draft.', 'Honor no: draft.'],

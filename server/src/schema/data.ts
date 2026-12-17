@@ -33,7 +33,8 @@ export const ApPracticeSchema = z.object({
   setting: z.string().min(1),
   see: z.array(z.number().int().nonnegative()).length(2),
   parts: z.array(z.tuple([z.string().min(1), z.string()])).min(1),
-  opts: z.array(ApOptionSchema).min(2).max(4),
+  // the engine's clips stage reads opts[0..2] — exactly three, always
+  opts: z.array(ApOptionSchema).length(3),
   lens: z.string().min(1),
   four: z.array(z.string().min(1)).length(4),
   sup: z.string().min(1)
@@ -73,7 +74,8 @@ export const LabSchema = z.object({
   sort: z.array(LabSortItemSchema).min(2),
   cols: z.array(z.string().min(1)).length(2),
   colsub: z.array(z.string()).length(2),
-  see: z.array(z.tuple([z.array(z.number().int().nonnegative()).length(2), z.string().min(1)])).min(1),
+  // one rewatch pointer per lab activity — applylab.js indexes SEE[n] directly
+  see: z.array(z.tuple([z.array(z.number().int().nonnegative()).length(2), z.string().min(1)])).length(3),
   fig: z.array(z.null().or(z.string())).length(2),
   hint: z.array(z.string()).length(3),
   T: z.array(z.string().min(1)).length(3),

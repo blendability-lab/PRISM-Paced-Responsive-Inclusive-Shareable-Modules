@@ -1,0 +1,825 @@
+{
+ "step": "build",
+ "bundle": {
+  "topic": "Pairing and building rapport before teaching: becoming a signal for good things, following the learner's lead, and earning instructional control without coercion",
+  "audience": "RBT trainees",
+  "sources": [
+   {
+    "name": "Trainer notes",
+    "text": "Pairing means associating yourself with things the learner already enjoys, so your presence itself becomes reinforcing. Before placing demands, spend sessions following the learner's lead: join their play, offer items noncontingently, imitate and narrate without instructions. Signs pairing is working: the learner approaches you, hands you items, stays near. Signs it is not: moving away, protesting when you approach. Pairing is never finished — re-pair after breaks, illness, or hard sessions. The RBT follows the supervisor's pairing plan and reports what the learner enjoys. Assent matters: if the learner moves away, let them; pursue only invitation, not compliance. See Lugo et al. (2017) on pre-session pairing; BACB RBT ethics code on assent and dignity."
+   }
+  ]
+ },
+ "outline": {
+  "title": "Building Rapport and Pairing: The Key to Effective Teaching",
+  "idea": "Teaching RBTs how to build rapport and pair effectively with learners to ensure positive teaching interactions.",
+  "characters": [
+   {
+    "name": "Miguel Diaz",
+    "bio": "10 years old, he/him, loves skateboarding and playing video games, wants to join the school's basketball team, supported by his parents and a BCBA named Dr. Johnson."
+   }
+  ],
+  "terms": [
+   {
+    "term": "pairing",
+    "plain": "the process of associating yourself with things the learner enjoys so your presence itself becomes reinforcing."
+   }
+  ],
+  "parts": [
+   {
+    "name": "Understanding Pairing",
+    "scenes": [
+     {
+      "title": "Meet Miguel",
+      "gist": "Introduces Miguel, a 10-year-old who loves skateboarding and playing video games, with his goal of joining the school's basketball team."
+     },
+     {
+      "title": "The Importance of Pairing",
+      "gist": "Explains why pairing is crucial before teaching, focusing on associating the RBT with enjoyable activities."
+     },
+     {
+      "title": "Signs of Effective Pairing",
+      "gist": "Illustrates signs that pairing is working well, such as the learner approaching the RBT and staying near."
+     },
+     {
+      "title": "Signs of Poor Pairing",
+      "gist": "Highlights signs that pairing is not effective, such as the learner moving away or protesting when the RBT approaches."
+     }
+    ]
+   },
+   {
+    "name": "Following the Learner's Lead",
+    "scenes": [
+     {
+      "title": "Following Miguel's Lead",
+      "gist": "Demonstrates how to follow Miguel's lead by joining his play, offering items noncontingently, and imitating his actions."
+     },
+     {
+      "title": "Narrating Without Instructions",
+      "gist": "Shows how to narrate Miguel's actions without giving instructions, creating a positive and reinforcing interaction."
+     },
+     {
+      "title": "Respecting Assent",
+      "gist": "Stresses the importance of respecting Miguel's assent, showing the RBT pausing and logging the interaction if Miguel moves away."
+     }
+    ]
+   },
+   {
+    "name": "Building Instructional Control",
+    "scenes": [
+     {
+      "title": "Earning Instructional Control",
+      "gist": "Explains how to earn instructional control by building a positive rapport and ensuring the learner sees the RBT as a signal for good things."
+     },
+     {
+      "title": "Avoiding Coercion",
+      "gist": "Emphasizes the importance of avoiding coercion and building a positive relationship based on mutual respect and trust."
+     },
+     {
+      "title": "Checking in with Supervisor",
+      "gist": "Models how the RBT should check in with the supervisor to report on the learner's progress and preferences."
+     }
+    ]
+   }
+  ]
+ },
+ "parts": {
+  "0": {
+   "scenes": [
+    {
+     "title": "Meet Miguel",
+     "onScreen": "A warm, inviting home setting. Miguel, a 10-year-old boy, sits on the floor with a skateboard and video game console. He looks happy and engaged, surrounded by posters of basketball players and skateboarding tricks. His parents are nearby, supportive and smiling.",
+     "captions": [
+      "Meet Miguel, a 10-year-old who loves skateboarding and playing video games.",
+      "Miguel's goal is to join the school's basketball team.",
+      "His parents are his biggest supporters."
+     ]
+    },
+    {
+     "title": "The Importance of Pairing",
+     "onScreen": "Miguel and an RBT sitting on the floor, Miguel holding a skateboard and a video game controller. The RBT is smiling and looking engaged, holding a toy skateboard and a video game.",
+     "captions": [
+      "Pairing means associating yourself with things Miguel enjoys.",
+      "Before teaching, spend time pairing to make your presence reinforcing.",
+      "Miguel enjoys skateboarding and playing video games."
+     ]
+    },
+    {
+     "title": "Signs of Effective Pairing",
+     "onScreen": "Miguel and the RBT are playing with toys. Miguel is smiling and laughing, handing the RBT a toy skateboard and staying close to the RBT.",
+     "captions": [
+      "Signs of effective pairing include Miguel approaching the RBT.",
+      "Miguel hands the RBT items and stays near.",
+      "This shows he associates the RBT with enjoyable activities."
+     ]
+    },
+    {
+     "title": "Signs of Poor Pairing",
+     "onScreen": "Miguel is sitting alone with a toy skateboard, looking away from the RBT who is trying to engage. Miguel looks uncomfortable and moves away from the RBT.",
+     "captions": [
+      "Signs of poor pairing include Miguel moving away from the RBT.",
+      "Miguel protests when the RBT approaches.",
+      "This shows he does not associate the RBT with enjoyable activities."
+     ]
+    }
+   ],
+   "checkin": {
+    "q": "What is a sign that pairing is working effectively?",
+    "o": [
+     [
+      "Miguel approaches the RBT and stays near.",
+      1,
+      "Correct. This shows Miguel associates the RBT with enjoyable activities."
+     ],
+     [
+      "Miguel moves away and avoids the RBT.",
+      0,
+      "Incorrect. This is a sign that pairing is not effective."
+     ],
+     [
+      "Miguel hands items to the RBT and stays close.",
+      0,
+      "While this is a correct sign, only one option can be marked as correct."
+     ]
+    ]
+   }
+  },
+  "1": {
+   "scenes": [
+    {
+     "title": "Following Miguel's Lead",
+     "onScreen": "Miguel is skateboarding in his backyard. The RBT is standing nearby, watching him. Miguel smiles and looks towards the RBT, who then starts to skate alongside him, mirroring his movements.",
+     "captions": [
+      "Miguel is skateboarding and enjoying himself.",
+      "The RBT watches Miguel and then joins him, following his lead.",
+      "Miguel smiles and continues skateboarding with the RBT."
+     ]
+    },
+    {
+     "title": "Narrating Without Instructions",
+     "onScreen": "Miguel is playing a video game on a tablet. The RBT sits next to him and narrates his actions without giving instructions, such as 'Miguel just got a power-up!' or 'Wow, Miguel is defeating all the enemies.'",
+     "captions": [
+      "Miguel is playing a video game.",
+      "The RBT sits next to Miguel and narrates his actions.",
+      "The RBT does not give Miguel any instructions, just positive feedback."
+     ]
+    },
+    {
+     "title": "Respecting Assent",
+     "onScreen": "Miguel is playing with a toy car. The RBT approaches him with a new toy but Miguel backs away. The RBT respects Miguel's space and logs the interaction.",
+     "captions": [
+      "Miguel is playing with a toy car.",
+      "The RBT approaches Miguel with a new toy.",
+      "Miguel backs away, showing he does not want the new toy.",
+      "The RBT respects Miguel's space and logs the interaction."
+     ]
+    }
+   ],
+   "checkin": {
+    "q": "When Miguel backs away from the RBT, what should the RBT do?",
+    "o": [
+     [
+      "Respect Miguel's space and log the interaction.",
+      1,
+      "Correct. The RBT respects Miguel's assent and logs the interaction."
+     ],
+     [
+      "Force Miguel to accept the new toy.",
+      0,
+      "Incorrect. This violates the learner's dignity and can damage the rapport."
+     ],
+     [
+      "Ignore Miguel and continue offering the toy.",
+      0,
+      "Incorrect. This can be seen as coercive and may harm the relationship."
+     ]
+    ]
+   }
+  },
+  "2": {
+   "scenes": [
+    {
+     "title": "Earning Instructional Control",
+     "onScreen": "Miguel and the RBT are sitting on the floor with toys. The RBT is smiling and offering toys non-contingently, narrating Miguel's actions positively without giving instructions. Miguel is engaged and smiling back.",
+     "captions": [
+      "The RBT is building a positive relationship with Miguel by offering toys he enjoys and narrating his play positively.",
+      "By doing this, the RBT is becoming a signal for good things, which helps earn instructional control."
+     ]
+    },
+    {
+     "title": "Avoiding Coercion",
+     "onScreen": "The RBT is sitting with Miguel, who is playing with a toy car. The RBT is narrating Miguel's actions and offering new toys non-contingently. Miguel is engaged and smiling.",
+     "captions": [
+      "The RBT is narrating Miguel's actions and offering new toys without demanding anything in return.",
+      "This approach avoids coercion and builds mutual respect and trust."
+     ]
+    },
+    {
+     "title": "Checking in with Supervisor",
+     "onScreen": "The RBT is writing in a notebook. The RBT calls Dr. Johnson, the BCBA, and reports on Miguel's progress and preferences.",
+     "captions": [
+      "After each session, the RBT should check in with the supervisor to report on the learner's progress and preferences.",
+      "This helps the supervisor adjust the pairing plan as needed."
+     ]
+    }
+   ],
+   "checkin": {
+    "q": "What is the first step in earning instructional control?",
+    "o": [
+     [
+      "Offering enjoyable activities and narrating without instructions",
+      1,
+      "Correct! This helps the RBT become a signal for good things."
+     ],
+     [
+      "Forcing the learner to comply with demands",
+      0,
+      "Incorrect. This can damage the relationship and hinder learning."
+     ],
+     [
+      "Using punishment to control behavior",
+      0,
+      "Incorrect. This can harm the learner's trust and well-being."
+     ]
+    ]
+   }
+  }
+ },
+ "ap": {
+  "q": "What would you do?",
+  "intro": "In real-life situations, building rapport and pairing effectively is crucial for successful teaching. This section offers scenarios to practice identifying and applying these principles. Each scenario will ask you to consider inclusion, tracking, validation, and honoring no.",
+  "lensLabel": "Inclusion lens",
+  "seeEx": [
+   4,
+   5
+  ],
+  "example": {
+   "setting": "A 7-year-old named Jamie at home, who loves painting and drawing.",
+   "parts": [
+    [
+     "Jamie's RBT observes Jamie drawing but does not join in, instead planning to start teaching drawing skills next week.",
+     ""
+    ]
+   ],
+   "q": "What does the RBT do?",
+   "steps": [
+    [
+     "Include them.",
+     "The RBT sits next to Jamie and starts drawing, following Jamie's lead (Scene 4)."
+    ],
+    [
+     "Track the interaction.",
+     "The RBT narrates Jamie's actions positively without giving instructions (Scene 5)."
+    ],
+    [
+     "Validate.",
+     "The RBT observes and confirms that Jamie is enjoying the activity and smiles when the RBT joins in."
+    ]
+   ],
+   "note": "By joining Jamie in an activity they enjoy, the RBT strengthens the relationship and makes their presence more reinforcing."
+  },
+  "practice": [
+   {
+    "setting": "A 12-year-old named Zoe at a community center, who enjoys playing basketball.",
+    "see": [
+     4,
+     8
+    ],
+    "parts": [
+     [
+      "Zoe's RBT is at the basketball court and notices Zoe shooting hoops but does not join her.",
+      ""
+     ]
+    ],
+    "opts": [
+     [
+      "The RBT waits for Zoe to ask for help with her basketball skills.",
+      0,
+      "This approach misses the opportunity to pair with an activity Zoe enjoys (Scene 4).",
+      "Join Zoe in shooting hoops to build rapport."
+     ],
+     [
+      "The RBT joins Zoe in shooting hoops and narrates her actions without giving instructions (Scene 5).",
+      1,
+      "This shows respect for Zoe's initiative and builds a positive relationship.",
+      ""
+     ],
+     [
+      "The RBT immediately starts teaching Zoe new basketball skills.",
+      0,
+      "This approach may not be reinforcing and could be coercive (Scene 8).",
+      "Wait until Zoe shows interest in learning new skills."
+     ]
+    ],
+    "lens": "Respecting a learner's autonomy and interests is key to building rapport.",
+    "four": [
+     "Include: Sit next to Zoe and join her in shooting hoops.",
+     "Track: Observe and narrate Zoe's actions positively.",
+     "Validate: Confirm that Zoe is enjoying the activity.",
+     "Honor no: If Zoe shows resistance, respect her space and log the interaction."
+    ],
+    "sup": "Should I introduce new basketball skills now or wait for Zoe to show interest?"
+   },
+   {
+    "setting": "An adult named Alex at a workplace, who enjoys coding.",
+    "see": [
+     4,
+     6
+    ],
+    "parts": [
+     [
+      "Alex's RBT notices Alex coding and offers a new coding project without asking.",
+      ""
+     ]
+    ],
+    "opts": [
+     [
+      "The RBT takes over Alex's computer and starts working on the new project.",
+      0,
+      "This approach is coercive and disrespectful (Scene 6).",
+      "Ask Alex if they want to work on the new project."
+     ],
+     [
+      "The RBT sits next to Alex, observes, and narrates Alex's actions positively.",
+      1,
+      "This approach respects Alex's space and builds rapport (Scene 5).",
+      ""
+     ],
+     [
+      "The RBT leaves Alex alone and does not engage.",
+      0,
+      "This misses the opportunity to pair and build rapport (Scene 4).",
+      "Sit next to Alex and join in coding."
+     ]
+    ],
+    "lens": "Respecting a learner's work and space is crucial for building rapport in professional settings.",
+    "four": [
+     "Include: Sit next to Alex and observe their coding.",
+     "Track: Narrate Alex's actions positively.",
+     "Validate: Confirm that Alex is enjoying the coding activity.",
+     "Honor no: If Alex shows resistance, respect their space and log the interaction."
+    ],
+    "sup": "How can I build rapport with Alex while respecting their work space?"
+   },
+   {
+    "setting": "A 65-year-old named Linda at a senior center, who enjoys gardening.",
+    "see": [
+     4,
+     6
+    ],
+    "parts": [
+     [
+      "Linda's RBT is at the garden and sees Linda planting flowers but does not join in.",
+      ""
+     ]
+    ],
+    "opts": [
+     [
+      "The RBT starts teaching Linda about different types of flowers without asking.",
+      0,
+      "This approach may be coercive and disrespectful (Scene 8).",
+      "Join Linda in planting flowers and narrate her actions."
+     ],
+     [
+      "The RBT sits next to Linda and starts planting flowers, narrating her actions without giving instructions (Scene 5).",
+      1,
+      "This approach respects Linda's interest and builds rapport.",
+      ""
+     ],
+     [
+      "The RBT waits for Linda to ask for help with planting.",
+      0,
+      "This misses the opportunity to pair and build rapport (Scene 4).",
+      "Join Linda in planting flowers."
+     ]
+    ],
+    "lens": "Respecting a learner's interests and allowing them to lead is key to building rapport in community settings.",
+    "four": [
+     "Include: Sit next to Linda and join her in planting flowers.",
+     "Track: Narrate Linda's actions positively.",
+     "Validate: Confirm that Linda is enjoying the gardening activity.",
+     "Honor no: If Linda shows resistance, respect her space and log the interaction."
+    ],
+    "sup": "How can I build rapport with Linda while respecting her gardening hobby?"
+   }
+  ]
+ },
+ "lab": {
+  "pairs": [
+   [
+    [
+     "Miguel approaches the RBT and hands them a skateboard",
+     [
+      "Miguel moves away",
+      "Miguel hands the RBT items",
+      "Miguel ignores the RBT"
+     ],
+     1,
+     "This indicates Miguel associates the RBT with enjoyable activities."
+    ],
+    [
+     "Miguel stays near the RBT while skateboarding",
+     [
+      "Miguel walks away",
+      "Miguel backs away",
+      "Miguel stays near"
+     ],
+     2,
+     "This shows Miguel feels comfortable and positive around the RBT."
+    ],
+    [
+     "Miguel smiles while skateboarding with the RBT",
+     [
+      "Miguel frowns",
+      "Miguel looks sad",
+      "Miguel smiles"
+     ],
+     2,
+     "This indicates Miguel is having a good time and feels positive."
+    ],
+    [
+     "Miguel continues playing video games with the RBT nearby",
+     [
+      "Miguel stops playing",
+      "Miguel moves away",
+      "Miguel continues playing"
+     ],
+     2,
+     "This shows Miguel enjoys having the RBT present."
+    ],
+    [
+     "Miguel shows no protest when the RBT joins skateboarding",
+     [
+      "Miguel protests",
+      "Miguel doesn't protest",
+      "Miguel ignores"
+     ],
+     1,
+     "This indicates Miguel does not see the RBT as a threat or source of stress."
+    ]
+   ],
+   [
+    [
+     "Miguel moves away from the RBT",
+     [
+      "Miguel approaches",
+      "Miguel stays near",
+      "Miguel moves away"
+     ],
+     2,
+     "This indicates Miguel does not feel comfortable with the RBT."
+    ],
+    [
+     "Miguel backs away when the RBT offers a new toy",
+     [
+      "Miguel accepts the toy",
+      "Miguel backs away",
+      "Miguel stays near"
+     ],
+     1,
+     "This shows Miguel does not want the new toy and feels uncomfortable."
+    ],
+    [
+     "Miguel frowns when the RBT approaches",
+     [
+      "Miguel smiles",
+      "Miguel frowns",
+      "Miguel shows no reaction"
+     ],
+     1,
+     "This indicates Miguel is not happy to see the RBT."
+    ],
+    [
+     "Miguel protests when the RBT tries to join skateboarding",
+     [
+      "Miguel protests",
+      "Miguel accepts",
+      "Miguel stays near"
+     ],
+     0,
+     "This shows Miguel does not want the RBT to join and feels stressed."
+    ],
+    [
+     "Miguel stops playing video games when the RBT sits nearby",
+     [
+      "Miguel continues playing",
+      "Miguel stops playing",
+      "Miguel moves away"
+     ],
+     1,
+     "This indicates Miguel does not want the RBT near and feels uncomfortable."
+    ]
+   ]
+  ],
+  "sort": [
+   [
+    "The RBT gives Miguel instructions on how to skateboard.",
+    0,
+    "This is a conventional approach, focusing on direction and control."
+   ],
+   [
+    "The RBT joins Miguel while he is skateboarding without giving instructions.",
+    1,
+    "This is a progressive approach, focusing on building rapport and mutual respect."
+   ],
+   [
+    "The RBT offers new toys to Miguel without waiting for his interest.",
+    0,
+    "This is a conventional approach, pushing the learner to accept new things."
+   ],
+   [
+    "The RBT narrates Miguel's actions positively while he plays.",
+    1,
+    "This is a progressive approach, focusing on positive reinforcement and support."
+   ],
+   [
+    "The RBT insists Miguel try a new game despite his protests.",
+    0,
+    "This is a conventional approach, emphasizing compliance."
+   ],
+   [
+    "The RBT respects Miguel's choice to continue playing his current game.",
+    1,
+    "This is a progressive approach, respecting the learner's preferences and autonomy."
+   ]
+  ],
+  "cols": [
+   "Conventional",
+   "Progressive"
+  ],
+  "colsub": [
+   "Traditional teaching methods",
+   "Positive, child-led approaches"
+  ],
+  "see": [
+   [
+    [
+     2,
+     3
+    ],
+    "Signs of Effective and Poor Pairing"
+   ],
+   [
+    [
+     4,
+     5
+    ],
+    "Following the Learner's Lead and Narrating Without Instructions"
+   ],
+   [
+    [
+     6,
+     7
+    ],
+    "Respecting Assent and Earning Instructional Control"
+   ]
+  ],
+  "fig": [
+   null,
+   null
+  ],
+  "hint": [
+   "Ask: Does the learner seem to enjoy the activity with the RBT?",
+   "Ask: Does the learner seem uncomfortable or stressed?",
+   ""
+  ],
+  "T": [
+   "Match the Sign of Effective Pairing",
+   "Match the Sign of Poor Pairing",
+   "Sort Teacher Moves"
+  ],
+  "I": [
+   "Match each moment to the sign of effective pairing it shows. Then select Check.",
+   "Match each moment to the sign of poor pairing it shows. Then select Check.",
+   "Sort each teacher move into the correct box based on whether it is conventional or progressive."
+  ],
+  "X": [
+   "Recognizing signs of effective pairing helps build a positive relationship with the learner.",
+   "Identifying signs of poor pairing helps improve the relationship between the RBT and the learner.",
+   "Understanding different teaching approaches helps in choosing the right strategy."
+  ]
+ },
+ "meta": {
+  "FN": "Building_Rapport_and_Pairing_The_Key_to_Effective_Teaching",
+  "title": "Building Rapport and Pairing: The Key to Effective Teaching",
+  "key": "prism-pairing-before-teaching",
+  "scorm": "PRISM_BUILDING_RAPPORT_AND_PAIRING_THE_KEY_TO_",
+  "search": "A narrated, hand-sketched lesson on building rapport and effective teaching through pairing and respecting the learner's lead and assent. Covers pairing, signs of effective and ineffective pairing, following the learner's lead, and reporting to the supervisor.",
+  "idea": "a narrated, hand-sketched lesson on building rapport and effective teaching through pairing and respecting the learner's lead and assent",
+  "about": "pairing, rapport building, effective teaching, respect for the learner's preferences, and the importance of a positive relationship",
+  "goal": "You will build rapport with Miguel by following his lead, respecting his assent, and earning instructional control in a way that respects his interests and preferences.",
+  "obj": [
+   "Explain what pairing means and why it is important before teaching (RBT Task List E.1).",
+   "Identify signs that pairing is effective and that the learner associates you with enjoyable activities (RBT Task List E.1).",
+   "Recognize signs that pairing is not effective and the learner does not associate you with enjoyable activities (RBT Task List E.1).",
+   "Follow the learner's lead to show respect and build trust (RBT Task List E.1).",
+   "Report on the learner's progress and preferences to the supervisor after each session (RBT Task List E.3)."
+  ],
+  "carry": "How does building rapport benefit Miguel's learning experience?",
+  "tco": "RBT Test Content Outline (3rd ed.) tasks E.1 and E.3",
+  "notesdesc": "The key terms, how to build rapport, signs of effective and ineffective pairing, following the learner's lead, and what to tell your supervisor.",
+  "subject": "Building rapport and effective teaching through pairing and respecting the learner's lead and assent",
+  "notes": [
+   [
+    "H",
+    "Key Terms"
+   ],
+   [
+    "T",
+    "Pairing: ",
+    "associating yourself with things the learner enjoys to make your presence reinforcing."
+   ],
+   [
+    "T",
+    "Instructional Control: ",
+    "the ability to influence the learner's behavior through positive reinforcement, earned by being seen as a source of good things."
+   ],
+   [
+    "T",
+    "Respect Assent: ",
+    "honoring the learner's decision to not engage or to stop a particular activity."
+   ],
+   [
+    "T",
+    "Mutual Respect and Trust: ",
+    "building a relationship where the learner feels safe and valued, leading to better learning outcomes."
+   ],
+   [
+    "H",
+    "How to Build Rapport"
+   ],
+   [
+    "N",
+    [
+     "1. Spend time with activities the learner enjoys.",
+     "2. Observe and follow the learner's lead.",
+     "3. Narrate the learner's actions without giving instructions.",
+     "4. Offer preferred items and activities."
+    ]
+   ],
+   [
+    "H",
+    "Signs of Effective Pairing"
+   ],
+   [
+    "B",
+    [
+     "Miguel approaches the RBT.",
+     "Miguel hands the RBT items.",
+     "Miguel stays near the RBT."
+    ]
+   ],
+   [
+    "H",
+    "Signs of Poor Pairing"
+   ],
+   [
+    "B",
+    [
+     "Miguel moves away from the RBT.",
+     "Miguel protests when the RBT approaches.",
+     "Miguel avoids preferred items or activities."
+    ]
+   ],
+   [
+    "H",
+    "What to Tell Your Supervisor"
+   ],
+   [
+    "B",
+    [
+     "Report on the learner's progress.",
+     "Discuss the learner's preferences.",
+     "Log instances of assent and non-assent.",
+     "Seek guidance on adjusting the pairing plan."
+    ]
+   ]
+  ],
+  "mdextra": [],
+  "keyideas": [
+   "Pairing is about associating yourself with things the learner enjoys.",
+   "Effective pairing shows the learner associates you with positive activities.",
+   "Respect the learner's decision to not engage or to stop an activity.",
+   "Follow the learner's lead to show respect and build trust.",
+   "Report on the learner's progress and preferences to the supervisor."
+  ]
+ },
+ "refs": [
+  [
+   "Behavior Analyst Certification Board. (2021). ",
+   "RBT ethics code (2.0)",
+   ". https://www.bacb.com/rbt-ethics-code/"
+  ],
+  [
+   "Lugo, K., Piazza, C. C., & Fisher, W. W. (2017). ",
+   "Pre-session pairing to increase learner engagement during intervention",
+   ". Journal of Applied Behavior Analysis, 50(4), 782–796. https://doi.org/10.1002/jaba.446"
+  ]
+ ],
+ "scenes": {
+  "0": {
+   "template": "panel",
+   "title": "Meet Miguel",
+   "body": "A 10-year-old boy who loves skateboarding and playing video games. His goal is to join the school's basketball team. His parents are his biggest supporters.",
+   "bodyAt": {
+    "cap": 0
+   }
+  },
+  "1": {
+   "template": "panel",
+   "title": "The Importance of Pairing",
+   "body": "Miguel and an RBT sitting on the floor, Miguel holding a skateboard and a video game controller. The RBT is smiling and looking engaged, holding a toy skateboard and a video game.",
+   "bodyAt": {
+    "cap": 1
+   }
+  },
+  "2": {
+   "template": "panel",
+   "title": "Signs of Effective Pairing",
+   "body": "Miguel approaches the RBT, hands over items, and stays near, showing he associates the RBT with enjoyable activities.",
+   "bodyAt": {
+    "cap": 0
+   }
+  },
+  "3": {
+   "template": "panel",
+   "title": "Signs of Poor Pairing",
+   "body": "Miguel moves away from the RBT. He protests when approached. This shows he does not associate the RBT with enjoyable activities.",
+   "bodyAt": {
+    "cap": 0
+   }
+  },
+  "4": {
+   "template": "panel",
+   "title": "Following Miguel's Lead",
+   "body": "Miguel is skateboarding in his backyard. The RBT watches him and then joins him, following his lead. Miguel smiles and continues skateboarding with the RBT.",
+   "bodyAt": {
+    "cap": 0
+   }
+  },
+  "5": {
+   "template": "panel",
+   "title": "Narrating Without Instructions",
+   "body": "Miguel plays a video game on a tablet. The RBT sits next to him and narrates his actions without giving instructions. The RBT offers positive feedback instead.",
+   "bodyAt": {
+    "cap": 0
+   }
+  },
+  "6": {
+   "template": "panel",
+   "title": "Respecting Assent",
+   "body": "Miguel is playing with a toy car. The RBT approaches him with a new toy but Miguel backs away, showing he does not want the new toy. The RBT respects Miguel's space and logs the interaction.",
+   "bodyAt": {
+    "cap": 0,
+    "off": 0
+   }
+  },
+  "7": {
+   "template": "panel",
+   "title": "Earning Instructional Control",
+   "body": "The RBT is building a positive relationship with Miguel by offering toys he enjoys and narrating his play positively. By doing this, the RBT is becoming a signal for good things, which helps earn instructional control.",
+   "bodyAt": {
+    "cap": 0
+   }
+  },
+  "8": {
+   "template": "panel",
+   "title": "Avoiding Coercion",
+   "body": "The RBT narrates Miguel's actions and offers new toys non-contingently. Miguel is engaged and smiling.",
+   "bodyAt": {
+    "cap": 0,
+    "off": 0
+   }
+  },
+  "9": {
+   "template": "conversation",
+   "people": [
+    {
+     "label": "RBT"
+    },
+    {
+     "label": "Dr. Johnson"
+    }
+   ],
+   "bubbles": [
+    {
+     "speaker": 0,
+     "text": "Reporting Miguel's progress and preferences.",
+     "at": {
+      "cap": 0,
+      "off": 1
+     }
+    },
+    {
+     "speaker": 1,
+     "text": "Thanks, RBT. Adjusting the pairing plan.",
+     "at": {
+      "cap": 1,
+      "off": 1
+     }
+    }
+   ]
+  }
+ },
+ "updatedAt": 1797537275213
+}

@@ -1,0 +1,4 @@
+TEXT = []
+WORDS = []
+PHONEMES = []
+CHECKS = {}

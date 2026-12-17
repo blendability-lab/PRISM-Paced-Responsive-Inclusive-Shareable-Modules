@@ -165,6 +165,43 @@ Reply with JSON only — BOTH top-level keys ("scenes" AND "checkin") are requir
   return value
 }
 
+/** Friendly keyed shape for apply-it — same idea as the lab draft: named
+ *  fields for the model, engine tuples built in code. */
+const Rewatch = z.object({
+  firstScene: z.number().int().nonnegative(),
+  lastScene: z.number().int().nonnegative()
+})
+const ApDraftSchema = z.object({
+  intro: z.string().min(40),
+  workedExample: z.object({
+    setting: z.string().min(3),
+    situation: z.string().min(20),
+    question: z.string().min(5),
+    steps: z.array(z.object({ label: z.string().min(2), action: z.string().min(10) })).min(3).max(6),
+    note: z.string().min(10),
+    rewatch: Rewatch
+  }),
+  scenarios: z.array(z.object({
+    setting: z.string().min(3),
+    situation: z.string().min(30),
+    choices: z.array(z.object({
+      choice: z.string().min(5),
+      isCorrect: z.boolean(),
+      why: z.string().min(10),
+      fix: z.string()
+    })).length(3),
+    lens: z.string().min(10),
+    four: z.object({
+      include: z.string().min(5),
+      track: z.string().min(5),
+      validate: z.string().min(5),
+      honorNo: z.string().min(5)
+    }),
+    supervisorQuestion: z.string().min(10),
+    rewatch: Rewatch
+  })).length(3)
+})
+
 export async function generateApplyIt(opts: {
   bundle: SourceBundle
   outline: Outline
@@ -179,34 +216,126 @@ export async function generateApplyIt(opts: {
       content: `Lesson "${opts.outline.title}" — the narration so far:
 ${opts.scriptSummary}
 
-Write the "Apply it to real life" section: a worked example plus exactly 3 practice scenarios with ALL-NEW people (not the lesson's main characters, and never people from other lessons). Mix ages and settings. Scene indexes run 0–${opts.sceneCount - 1}; "see"/"seeEx" are [first, last] scene indexes to rewatch. Each scenario's "opts" items are [choice, 1 or 0, why it fits or falls short, how to fix (empty string for the correct choice)] with exactly one correct. "four" is four short answers: Include…, Track…, Validate…, Honor no….
+Write the "Apply it to real life" section: one worked example plus exactly 3 practice scenarios with ALL-NEW people (not the lesson's main characters, never people from other lessons). Mix ages (young children, teens, adults, older adults) and settings (home, school, clinic, community, work). Scene indexes run 0–${opts.sceneCount - 1}.
 
-Here is the example module's AP for shape and tone (Python literal; your JSON must use the same keys):
----
-${examplePySection('AP').slice(0, 7000)}
----
+For tone, one scenario from the example lesson: "Desmond is four. During color trials, he keeps naming colors in his own words, like 'sky' for blue. The data sheet only lists 'blue.' His RBT has been marking those answers wrong." — the correct choice records what really happened and brings the scoring question to the supervisor the same day.
 
-Reply with JSON only, matching that structure exactly.`
+Reply with JSON only:
+{
+  "intro": "2–3 sentences introducing the section and the four questions every scenario asks (inclusion, tracking, validation, honoring no)",
+  "workedExample": {"setting": "Name and context", "situation": "what happens", "question": "What does the RBT do?",
+    "steps": [{"label": "Include them.", "action": "what the RBT does, with a scene pointer like (Scene 4)"}],
+    "note": "why this works", "rewatch": {"firstScene": 0, "lastScene": 1}},
+  "scenarios": [
+    {"setting": "Name at place", "situation": "the dilemma",
+     "choices": [{"choice": "an action", "isCorrect": false, "why": "why it falls short, with a scene pointer", "fix": "what to do instead"},
+                 {"choice": "the right action", "isCorrect": true, "why": "why it fits", "fix": ""},
+                 {"choice": "another action", "isCorrect": false, "why": "why it falls short", "fix": "what to do instead"}],
+     "lens": "one dignity/inclusion insight",
+     "four": {"include": "Include: …", "track": "Track: …", "validate": "Validate: …", "honorNo": "Honor no: …"},
+     "supervisorQuestion": "the question to bring to the supervisor",
+     "rewatch": {"firstScene": 0, "lastScene": 1}}
+  ]
+}
+Exactly 3 scenarios, each with exactly 3 choices and exactly one "isCorrect": true.`
     }
   ]
   const { value } = await generateValidJson({
     model: settingsModel(),
     messages,
-    schema: ApSchema,
+    schema: ApDraftSchema,
     invariants: (ap) => {
       const problems: string[] = []
-      if (ap.practice.length !== 3) problems.push(`Need exactly 3 practice scenarios; got ${ap.practice.length}`)
-      for (const [i, p] of ap.practice.entries()) {
-        if (p.see.some((s) => s >= opts.sceneCount)) problems.push(`practice[${i}].see points past the last scene (${opts.sceneCount - 1})`)
+      const checkRange = (r: z.infer<typeof Rewatch>, where: string): void => {
+        if (r.lastScene >= opts.sceneCount) problems.push(`${where}.rewatch points past the last scene (${opts.sceneCount - 1})`)
+        if (r.firstScene > r.lastScene) problems.push(`${where}.rewatch range is backwards`)
       }
-      if (ap.seeEx.some((s) => s >= opts.sceneCount)) problems.push(`seeEx points past the last scene (${opts.sceneCount - 1})`)
+      checkRange(ap.workedExample.rewatch, 'workedExample')
+      ap.scenarios.forEach((s, i) => {
+        checkRange(s.rewatch, `scenarios[${i}]`)
+        const right = s.choices.filter((c) => c.isCorrect).length
+        if (right !== 1) problems.push(`scenarios[${i}] has ${right} correct choices — exactly one must be isCorrect: true`)
+        s.choices.forEach((c, j) => {
+          if (!c.isCorrect && !c.fix.trim()) problems.push(`scenarios[${i}].choices[${j}] is wrong but has an empty "fix"`)
+        })
+      })
       return problems
     },
     retries: 2,
     onToken: opts.onToken
   })
-  return value
+
+  // Convert the friendly draft to the engine's AP shape and re-validate.
+  const ap = {
+    q: 'What would you do?',
+    intro: value.intro,
+    lensLabel: 'Inclusion lens',
+    seeEx: [value.workedExample.rewatch.firstScene, value.workedExample.rewatch.lastScene],
+    example: {
+      setting: value.workedExample.setting,
+      parts: [[value.workedExample.situation, '']],
+      q: value.workedExample.question,
+      steps: value.workedExample.steps.map((s) => [s.label, s.action]),
+      note: value.workedExample.note
+    },
+    practice: value.scenarios.map((s) => ({
+      setting: s.setting,
+      see: [s.rewatch.firstScene, s.rewatch.lastScene],
+      parts: [[s.situation, '']],
+      opts: s.choices.map((c) => [c.choice, c.isCorrect ? 1 : 0, c.why, c.fix]),
+      lens: s.lens,
+      four: [s.four.include, s.four.track, s.four.validate, s.four.honorNo],
+      sup: s.supervisorQuestion
+    }))
+  }
+  return ApSchema.parse(ap)
 }
+
+/** Friendly keyed shape for the lab — 14B models fumble the engine's nested
+ *  tuples, so we ask for named fields and convert to tuples in code. */
+const LabDraftSchema = z.object({
+  activity1: z.object({
+    title: z.string().min(3),
+    instructions: z.string().min(10),
+    takeaway: z.string().min(10),
+    hint: z.string(),
+    items: z.array(z.object({
+      prompt: z.string().min(3),
+      options: z.array(z.string().min(1)).min(2).max(6),
+      rightIndex: z.number().int().nonnegative(),
+      why: z.string().min(5)
+    })).min(4).max(8)
+  }),
+  activity2: z.object({
+    title: z.string().min(3),
+    instructions: z.string().min(10),
+    takeaway: z.string().min(10),
+    hint: z.string(),
+    items: z.array(z.object({
+      prompt: z.string().min(3),
+      options: z.array(z.string().min(1)).min(2).max(6),
+      rightIndex: z.number().int().nonnegative(),
+      why: z.string().min(5)
+    })).min(4).max(8)
+  }),
+  sortActivity: z.object({
+    title: z.string().min(3),
+    instructions: z.string().min(10),
+    takeaway: z.string().min(10),
+    boxNames: z.array(z.string().min(2)).length(2),
+    boxSubtitles: z.array(z.string()).length(2),
+    cards: z.array(z.object({
+      card: z.string().min(3),
+      box: z.union([z.literal(0), z.literal(1)]),
+      why: z.string().min(5)
+    })).min(5).max(10)
+  }),
+  rewatch: z.array(z.object({
+    firstScene: z.number().int().nonnegative(),
+    lastScene: z.number().int().nonnegative(),
+    label: z.string().min(2)
+  })).length(3)
+})
 
 export async function generateLab(opts: {
   outline: Outline
@@ -221,31 +350,61 @@ export async function generateLab(opts: {
       content: `Lesson "${opts.outline.title}" — the narration so far:
 ${opts.scriptSummary}
 
-Write the practice lab: two choose-the-match activities ("pairs", 5–7 items each) and one sort-into-two-boxes activity ("sort", 6–8 cards). Every item teaches through its explanation. "see" entries are [[firstScene, lastScene], "what to rewatch"] with scene indexes 0–${opts.sceneCount - 1}. "T"/"I"/"X"/"hint" each have exactly 3 entries (titles, instructions, takeaways, hints — hint[2] may be ""). "fig" is [null, null]. "cols"/"colsub" name the two sort boxes.
+Write the practice lab: two choose-the-match activities and one sort-into-two-boxes activity. Every item teaches through its "why" explanation. Scene indexes run 0–${opts.sceneCount - 1}.
 
-Here is the example module's LAB for shape and tone (Python literal; your JSON must use the same keys):
----
-${examplePySection('LAB').slice(0, 7000)}
----
+For tone, here are a few items from the example lesson's lab: match a moment to the part of the trial it shows ("Beckett marks a C on the sheet and moves the coins." → "Inter-trial interval" — "Recording and resetting happens in the inter-trial interval."), and sort teacher moves into "Conventional" vs "Progressive" boxes.
 
-Reply with JSON only, matching that structure exactly.`
+Reply with JSON only:
+{
+  "activity1": {"title": "...", "instructions": "... Then select Check.", "takeaway": "...", "hint": "Ask: ...",
+    "items": [{"prompt": "a moment or example", "options": ["choice A", "choice B", "choice C"], "rightIndex": 0, "why": "teaches the rule"}]},
+  "activity2": {same shape, a different skill},
+  "sortActivity": {"title": "...", "instructions": "...", "takeaway": "...", "boxNames": ["Box A", "Box B"], "boxSubtitles": ["short sub", "short sub"],
+    "cards": [{"card": "something a teacher might do", "box": 0, "why": "why it belongs there"}]},
+  "rewatch": [{"firstScene": 0, "lastScene": 1, "label": "what those scenes cover"}]
+}
+activity1 and activity2 need 5–7 items each; sortActivity needs 6–8 cards with both boxes used; "rewatch" needs EXACTLY 3 entries — one for activity1, one for activity2, one for sortActivity, in that order.`
     }
   ]
   const { value } = await generateValidJson({
     model: settingsModel(),
     messages,
-    schema: LabSchema,
+    schema: LabDraftSchema,
     invariants: (lab) => {
       const problems: string[] = []
-      for (const [i, [range]] of lab.see.entries()) {
-        if (range.some((s: number) => s >= opts.sceneCount)) problems.push(`see[${i}] points past the last scene`)
+      for (const [name, a] of [['activity1', lab.activity1], ['activity2', lab.activity2]] as const) {
+        a.items.forEach((it, i) => {
+          if (it.rightIndex >= it.options.length) problems.push(`${name}.items[${i}].rightIndex is outside its options`)
+        })
       }
+      const boxes = new Set(lab.sortActivity.cards.map((c) => c.box))
+      if (boxes.size < 2) problems.push('sortActivity must use both boxes')
+      lab.rewatch.forEach((r, i) => {
+        if (r.lastScene >= opts.sceneCount) problems.push(`rewatch[${i}] points past the last scene (${opts.sceneCount - 1})`)
+        if (r.firstScene > r.lastScene) problems.push(`rewatch[${i}] range is backwards`)
+      })
       return problems
     },
     retries: 2,
     onToken: opts.onToken
   })
-  return value
+
+  // Convert the friendly draft to the engine's LAB tuples and re-validate.
+  const toItems = (a: typeof value.activity1): [string, string[], number, string][] =>
+    a.items.map((it) => [it.prompt, it.options, it.rightIndex, it.why])
+  const lab = {
+    pairs: [toItems(value.activity1), toItems(value.activity2)],
+    sort: value.sortActivity.cards.map((c) => [c.card, c.box, c.why]),
+    cols: value.sortActivity.boxNames,
+    colsub: value.sortActivity.boxSubtitles,
+    see: value.rewatch.map((r) => [[r.firstScene, r.lastScene], r.label]),
+    fig: [null, null],
+    hint: [value.activity1.hint, value.activity2.hint, ''],
+    T: [value.activity1.title, value.activity2.title, value.sortActivity.title],
+    I: [value.activity1.instructions, value.activity2.instructions, value.sortActivity.instructions],
+    X: [value.activity1.takeaway, value.activity2.takeaway, value.sortActivity.takeaway]
+  }
+  return LabSchema.parse(lab)
 }
 
 export async function generateMeta(opts: {
@@ -262,28 +421,37 @@ export async function generateMeta(opts: {
       content: `Lesson "${opts.outline.title}" — the narration:
 ${opts.scriptSummary}
 
-Write the lesson details (META). Use FN "${fn}", key "prism-${opts.slug}", scorm "PRISM_${fn.toUpperCase().slice(0, 40)}".
+Write the lesson details:
+- "title": the lesson title. "idea": one line. "about": topics covered. "goal": one learning-outcome sentence.
 - "obj": 3–5 learning objectives, each ending with its RBT Task List (3rd ed.) code in parentheses.
-- "tco": the task codes as one string, e.g. "RBT Task List (3rd ed.): C-3, E-2".
+- "tco": the task codes as one string, e.g. "RBT Task List (3rd ed.) tasks C.3 and E.2".
 - "notes": the quick-notes body as blocks: ["H", heading], ["P", paragraph], ["T", "Bold term: ", text], ["B", [bullets]], ["N", [numbered steps]], ["TBL", [[header row], [row]...], caption, 10]. Cover key terms, how-to steps, and a what-to-tell-your-supervisor list.
-- "search": a 100+ word page description. "carry": one question to carry through the lesson. "keyideas": 5–8 takeaways.
+- "search": a 100+ word page description. "carry": one question to carry through the lesson. "keyideas": 5–8 takeaways. "notesdesc": one line on what the quick notes cover. "subject": a subject line for the notes file.
 
-Here is the example module's META for shape and tone (Python literal; your JSON must use the same keys, but "notes" uses JSON arrays instead of tuples):
+Here is the example module's META for shape and tone (Python literal; "notes" uses JSON arrays instead of tuples; skip FN/key/scorm/mdextra — those are filled in automatically):
 ---
 ${examplePySection('META').slice(0, 6000)}
 ---
 
-Reply with JSON only.`
+Reply with JSON only with exactly these keys: title, idea, about, goal, obj, tco, notes, search, carry, keyideas, notesdesc, subject.`
     }
   ]
+  // The model writes only the content fields; identifiers and boilerplate are ours.
+  const MetaDraftSchema = MetaSchema.omit({ FN: true, key: true, scorm: true, mdextra: true, author: true })
   const { value } = await generateValidJson({
     model: settingsModel(),
     messages,
-    schema: MetaSchema,
+    schema: MetaDraftSchema,
     retries: 2,
     onToken: opts.onToken
   })
-  return value
+  return MetaSchema.parse({
+    ...value,
+    FN: fn,
+    key: `prism-${opts.slug}`,
+    scorm: `PRISM_${fn.toUpperCase().slice(0, 40)}`,
+    mdextra: []
+  })
 }
 
 export async function generateRefs(opts: {
@@ -301,15 +469,17 @@ List the APA 7 references for lesson "${opts.outline.title}". Only sources you a
 Example:
 ${exampleFile('refs.py').slice(0, 1200)}
 
-Reply with JSON only: [["Author, A. (2022). ", "Italic title", ". Publisher. https://…"], …]`
+Reply with JSON only (an object with one key, "refs"):
+{"refs": [["Author, A. (2022). ", "Italic title", ". Publisher. https://…"], …]}`
     }
   ]
+  // Ollama's JSON mode requires an object at the root, so refs ride in a wrapper.
   const { value } = await generateValidJson({
     model: settingsModel(),
     messages,
-    schema: RefsSchema,
+    schema: z.object({ refs: RefsSchema }),
     retries: 2,
     onToken: opts.onToken
   })
-  return value
+  return value.refs
 }
