@@ -14,7 +14,7 @@ interface Outline {
 
 interface WizardState {
   step: string
-  bundle: { topic: string; audience?: string; sources: { name: string; text: string }[]; uploadedScript?: string } | null
+  bundle: { topic: string; audience?: string; domain?: string; framework?: string; sources: { name: string; text: string }[]; uploadedScript?: string } | null
   outline: Outline | null
   parts: Record<number, unknown>
   ap: unknown
@@ -197,6 +197,7 @@ function SourcesStep({ slug, state, onSaved }: { slug: string; state: WizardStat
   const b = state.bundle
   const [topic, setTopic] = useState(b?.topic ?? '')
   const [audience, setAudience] = useState(b?.audience ?? '')
+  const [framework, setFramework] = useState(b?.framework ?? '')
   const [sources, setSources] = useState(b?.sources ?? [])
   const [script, setScript] = useState(b?.uploadedScript ?? '')
   const [pasted, setPasted] = useState('')
@@ -226,7 +227,7 @@ function SourcesStep({ slug, state, onSaved }: { slug: string; state: WizardStat
     try {
       const all = [...sources]
       if (pasted.trim()) all.push({ name: 'Pasted notes', text: pasted.trim() })
-      await post(`/api/wizard/${slug}/intake`, { topic, audience, sources: all, uploadedScript: script || undefined })
+      await post(`/api/wizard/${slug}/intake`, { topic, audience, domain: audience, framework, sources: all, uploadedScript: script || undefined })
       onSaved()
     } catch (e) {
       setError((e as Error).message)
@@ -238,8 +239,10 @@ function SourcesStep({ slug, state, onSaved }: { slug: string; state: WizardStat
       <div className="tile stack">
         <label htmlFor="wtopic">What is this lesson about? *</label>
         <input id="wtopic" type="text" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="e.g. Pairing and building rapport before teaching" />
-        <label htmlFor="waud">Audience (optional)</label>
-        <input id="waud" type="text" value={audience} onChange={(e) => setAudience(e.target.value)} placeholder="RBT trainees (default)" />
+        <label htmlFor="waud">Who is this lesson for? Any subject works (optional)</label>
+        <input id="waud" type="text" value={audience} onChange={(e) => setAudience(e.target.value)} placeholder="RBT trainees (default) — or e.g. intro statistics students, new K-8 paraprofessionals…" />
+        <label htmlFor="wfw">Standards framework for objectives (optional)</label>
+        <input id="wfw" type="text" value={framework} onChange={(e) => setFramework(e.target.value)} placeholder='e.g. "RBT Task List (3rd ed.)" — leave blank for plain objectives' />
       </div>
 
       <div className="tile stack">

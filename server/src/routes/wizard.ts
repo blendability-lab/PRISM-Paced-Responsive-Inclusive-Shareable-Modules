@@ -92,8 +92,8 @@ wizardRouter.get('/:slug/generate/:what/:idx?', async (req, res) => {
       const summary = scriptSummary(state)
       const sceneCount = flattenScenes(state.outline).length
       if (what === 'ap') draft = await generateApplyIt({ bundle: state.bundle, outline: state.outline, scriptSummary: summary, sceneCount, onToken })
-      else if (what === 'lab') draft = await generateLab({ outline: state.outline, scriptSummary: summary, sceneCount, onToken })
-      else if (what === 'meta') draft = await generateMeta({ outline: state.outline, slug, scriptSummary: summary, onToken })
+      else if (what === 'lab') draft = await generateLab({ bundle: state.bundle, outline: state.outline, scriptSummary: summary, sceneCount, onToken })
+      else if (what === 'meta') draft = await generateMeta({ bundle: state.bundle, outline: state.outline, slug, scriptSummary: summary, onToken })
       else draft = await generateRefs({ bundle: state.bundle, outline: state.outline, onToken })
     } else if (what === 'scene') {
       const scene = sceneForDrawing(state, idx)

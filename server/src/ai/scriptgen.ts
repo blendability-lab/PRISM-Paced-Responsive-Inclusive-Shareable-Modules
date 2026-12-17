@@ -5,7 +5,7 @@ import {
   ApSchema, LabSchema, MetaSchema, RefsSchema, QuizSchema
 } from '../schema/data.js'
 import { generateValidJson, type ChatMessage } from './ollama.js'
-import { exampleFile, examplePySection, otherModuleTexts, systemPrompt } from './prompts.js'
+import { exampleFile, examplePySection, isBehaviorDomain, otherModuleTexts, systemPrompt } from './prompts.js'
 
 /**
  * Chunked script generation. The lesson is produced as structured JSON the
@@ -38,8 +38,16 @@ export type PartScript = z.infer<typeof PartScriptSchema>
 export interface SourceBundle {
   topic: string
   audience?: string
+  /** Subject area / who this teaches; drives the prompts. Default: RBT trainees. */
+  domain?: string
+  /** Standards framework for objectives (e.g. "RBT Task List (3rd ed.)"); blank = none. */
+  framework?: string
   sources: { name: string; text: string }[]
   uploadedScript?: string
+}
+
+function domainOf(b: SourceBundle): { domain?: string; framework?: string } {
+  return { domain: b.domain || b.audience, framework: b.framework }
 }
 
 const SOURCE_CAP = 24000 // chars ≈ 6–8k tokens
@@ -69,7 +77,7 @@ export async function generateOutline(
   const others = otherModuleTexts(slug)
   const usedNames = new Set<string>()
   const messages: ChatMessage[] = [
-    { role: 'system', content: systemPrompt() },
+    { role: 'system', content: systemPrompt(domainOf(bundle)) },
     {
       role: 'user',
       content: `${sourceBlock(bundle)}
@@ -122,7 +130,7 @@ export async function generatePartScript(opts: {
   const part = outline.parts[partIndex]
   const exampleScript = exampleFile('script.md')
   const messages: ChatMessage[] = [
-    { role: 'system', content: systemPrompt() },
+    { role: 'system', content: systemPrompt(domainOf(bundle)) },
     {
       role: 'user',
       content: `${sourceBlock(bundle)}
@@ -210,7 +218,7 @@ export async function generateApplyIt(opts: {
   onToken?: (t: string) => void
 }): Promise<z.infer<typeof ApSchema>> {
   const messages: ChatMessage[] = [
-    { role: 'system', content: systemPrompt() },
+    { role: 'system', content: systemPrompt(domainOf(opts.bundle)) },
     {
       role: 'user',
       content: `Lesson "${opts.outline.title}" — the narration so far:
@@ -338,13 +346,14 @@ const LabDraftSchema = z.object({
 })
 
 export async function generateLab(opts: {
+  bundle: SourceBundle
   outline: Outline
   scriptSummary: string
   sceneCount: number
   onToken?: (t: string) => void
 }): Promise<z.infer<typeof LabSchema>> {
   const messages: ChatMessage[] = [
-    { role: 'system', content: systemPrompt() },
+    { role: 'system', content: systemPrompt(domainOf(opts.bundle)) },
     {
       role: 'user',
       content: `Lesson "${opts.outline.title}" — the narration so far:
@@ -408,14 +417,17 @@ activity1 and activity2 need 5–7 items each; sortActivity needs 6–8 cards wi
 }
 
 export async function generateMeta(opts: {
+  bundle: SourceBundle
   outline: Outline
   slug: string
   scriptSummary: string
   onToken?: (t: string) => void
 }): Promise<z.infer<typeof MetaSchema>> {
   const fn = opts.outline.title.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '')
+  const framework = opts.bundle.framework?.trim() ||
+    (isBehaviorDomain(domainOf(opts.bundle)) ? 'RBT Task List (3rd ed.)' : '')
   const messages: ChatMessage[] = [
-    { role: 'system', content: systemPrompt() },
+    { role: 'system', content: systemPrompt(domainOf(opts.bundle)) },
     {
       role: 'user',
       content: `Lesson "${opts.outline.title}" — the narration:
@@ -423,9 +435,9 @@ ${opts.scriptSummary}
 
 Write the lesson details:
 - "title": the lesson title. "idea": one line. "about": topics covered. "goal": one learning-outcome sentence.
-- "obj": 3–5 learning objectives, each ending with its RBT Task List (3rd ed.) code in parentheses.
-- "tco": the task codes as one string, e.g. "RBT Task List (3rd ed.) tasks C.3 and E.2".
-- "notes": the quick-notes body as blocks: ["H", heading], ["P", paragraph], ["T", "Bold term: ", text], ["B", [bullets]], ["N", [numbered steps]], ["TBL", [[header row], [row]...], caption, 10]. Cover key terms, how-to steps, and a what-to-tell-your-supervisor list.
+- "obj": 3–5 measurable learning objectives${framework ? `, each ending with its ${framework} code in parentheses` : ''}.
+- "tco": ${framework ? `the standards line as one string, e.g. "${framework} tasks C.3 and E.2"` : 'an empty string ""'}.
+- "notes": the quick-notes body as blocks: ["H", heading], ["P", paragraph], ["T", "Bold term: ", text], ["B", [bullets]], ["N", [numbered steps]], ["TBL", [[header row], [row]...], caption, 10]. Cover key terms, how-to steps, and (for practitioner lessons) a what-to-tell-your-supervisor list.
 - "search": a 100+ word page description. "carry": one question to carry through the lesson. "keyideas": 5–8 takeaways. "notesdesc": one line on what the quick notes cover. "subject": a subject line for the notes file.
 
 Here is the example module's META for shape and tone (Python literal; "notes" uses JSON arrays instead of tuples; skip FN/key/scorm/mdextra — those are filled in automatically):
@@ -460,7 +472,7 @@ export async function generateRefs(opts: {
   onToken?: (t: string) => void
 }): Promise<z.infer<typeof RefsSchema>> {
   const messages: ChatMessage[] = [
-    { role: 'system', content: systemPrompt() },
+    { role: 'system', content: systemPrompt(domainOf(opts.bundle)) },
     {
       role: 'user',
       content: `${sourceBlock(opts.bundle)}

@@ -52,6 +52,11 @@ export class JobRunner extends EventEmitter {
   private jobs = new Map<string, QueueEntry>()
   private active: QueueEntry | null = null
   private opts: Required<RunnerOptions>
+  /** Optional per-stage hooks (e.g. branding: css before build, logo after). */
+  hooks: {
+    before?: (slug: string, stage: string) => void
+    after?: (slug: string, stage: string, ok: boolean) => void
+  } = {}
 
   constructor(opts: RunnerOptions = {}) {
     super()
@@ -150,7 +155,17 @@ export class JobRunner extends EventEmitter {
       this.pushLine(entry, `\n== ${stage} (prism)`)
       this.emitUpdate(entry)
       const t0 = Date.now()
+      try {
+        this.hooks.before?.(job.slug, stage)
+      } catch (err) {
+        this.pushLine(entry, `hook warning: ${(err as Error).message}`)
+      }
       const ok = await this.runStage(entry, stage)
+      try {
+        this.hooks.after?.(job.slug, stage, ok)
+      } catch (err) {
+        this.pushLine(entry, `hook warning: ${(err as Error).message}`)
+      }
       job.stageResults.push({ stage, ok, ms: Date.now() - t0 })
       if (!ok) {
         if (entry.cancelRequested) break

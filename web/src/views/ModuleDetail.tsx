@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, subscribeSSE, type JobInfo, type ModuleInfo } from '../api'
+import BrandingTab from './BrandingTab'
 
-const TABS = ['Build', 'Preview', 'Screenshots', 'Tests', 'Downloads', 'Voice', 'Files'] as const
+const TABS = ['Build', 'Preview', 'Screenshots', 'Tests', 'Downloads', 'Voice', 'Branding', 'Files'] as const
 type Tab = (typeof TABS)[number]
 
 const QUICK_BUILDS: [string, string[] | undefined][] = [
@@ -134,6 +135,7 @@ export default function ModuleDetail(): JSX.Element {
       {tab === 'Tests' && <TestsTab slug={slug} />}
       {tab === 'Downloads' && <DownloadsTab slug={slug} />}
       {tab === 'Voice' && <VoiceTab slug={slug} busy={busy} onStart={(s) => void start(s)} />}
+      {tab === 'Branding' && <BrandingTab slug={slug} busy={busy} onRebuild={(s) => void start(s)} />}
       {tab === 'Files' && <FilesTab slug={slug} />}
     </div>
   )

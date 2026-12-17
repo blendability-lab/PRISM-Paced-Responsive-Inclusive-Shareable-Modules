@@ -8,7 +8,12 @@ import { modulesRouter } from './routes/modules.js'
 import { artifactsRouter, previewRouter } from './routes/preview.js'
 import { pronounceRouter } from './routes/pronounce.js'
 import { transcribeRouter } from './routes/transcribe.js'
+import { brandingRouter } from './routes/branding.js'
+import { brandingHooks } from './branding.js'
+import { runner } from './jobs/runner.js'
 import { wizardRouter } from './routes/wizard.js'
+
+runner.hooks = brandingHooks()
 
 const app = express()
 app.use(express.json({ limit: '10mb' }))
@@ -24,6 +29,7 @@ app.use('/api/doctor', doctorRouter)
 app.use('/api/artifacts', artifactsRouter)
 app.use('/api/voice', pronounceRouter)
 app.use('/api/transcribe', transcribeRouter)
+app.use('/api/branding', brandingRouter)
 app.use('/api/wizard', wizardRouter)
 app.use('/preview', previewRouter)
 
