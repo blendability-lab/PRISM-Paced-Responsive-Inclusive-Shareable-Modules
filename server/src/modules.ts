@@ -5,7 +5,7 @@ import path from 'node:path'
 import { BUILD_DIR, MODULES_DIR } from './config.js'
 import { runner } from './jobs/runner.js'
 
-export const EDITABLE_FILES = ['content.py', 'draw.js', 'refs.py', 'pronunciations.py', 'script.md'] as const
+export const EDITABLE_FILES = ['content.py', 'draw.js', 'refs.py', 'pronunciations.py', 'script.md', 'brief.md'] as const
 export type EditableFile = (typeof EDITABLE_FILES)[number]
 
 export interface ModuleInfo {
@@ -217,4 +217,5 @@ SC = [
     'TEXT = []\nWORDS = []\nPHONEMES = []\nCHECKS = {}\n'
   )
   writeFileSync(path.join(dir, 'script.md'), `# ${title}: narration script (draft)\n\nNot written yet.\n`)
+  writeFileSync(path.join(dir, 'brief.md'), 'Not written yet.\n')
 }

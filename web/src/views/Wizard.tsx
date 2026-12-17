@@ -241,6 +241,8 @@ function SourcesStep({ slug, state, onSaved }: { slug: string; state: WizardStat
         <input id="wtopic" type="text" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="e.g. Pairing and building rapport before teaching" />
         <label htmlFor="waud">Who is this lesson for? Any subject works (optional)</label>
         <input id="waud" type="text" value={audience} onChange={(e) => setAudience(e.target.value)} placeholder="RBT trainees (default) — or e.g. intro statistics students, new K-8 paraprofessionals…" />
+        <label htmlFor="wbrief">Your lesson brief (optional — saved as brief.md, always used as a source)</label>
+        <BriefEditor slug={slug} />
         <label htmlFor="wfw">Standards framework for objectives (optional)</label>
         <input id="wfw" type="text" value={framework} onChange={(e) => setFramework(e.target.value)} placeholder='e.g. "RBT Task List (3rd ed.)" — leave blank for plain objectives' />
       </div>
@@ -268,6 +270,8 @@ function SourcesStep({ slug, state, onSaved }: { slug: string; state: WizardStat
           </ul>
         )}
       </div>
+
+      <KbSearch onAttach={(name, text) => setSources((prev) => [...prev, { name, text }])} />
 
       <div className="tile stack">
         <h3>Already have a script?</h3>
@@ -606,6 +610,101 @@ function BuildStep({ slug }: { slug: string }): JSX.Element {
           </button>
         </div>
       )}
+    </div>
+  )
+}
+
+
+function KbSearch({ onAttach }: { onAttach: (name: string, text: string) => void }): JSX.Element {
+  const [q, setQ] = useState('')
+  const [hits, setHits] = useState<{ path: string; name: string; folder: string; snippet: string }[]>([])
+  const [hasFolders, setHasFolders] = useState<boolean | null>(null)
+  const [searching, setSearching] = useState(false)
+
+  useEffect(() => {
+    void fetch('/api/kb/folders').then(async (r) => setHasFolders(((await r.json()) as unknown[]).length > 0))
+  }, [])
+
+  async function search(): Promise<void> {
+    setSearching(true)
+    try {
+      const r = await fetch(`/api/kb/search?q=${encodeURIComponent(q)}`)
+      setHits(await r.json())
+    } finally {
+      setSearching(false)
+    }
+  }
+
+  async function attach(p: string): Promise<void> {
+    const r = await fetch(`/api/kb/file?path=${encodeURIComponent(p)}`)
+    if (!r.ok) return
+    const { name, text } = (await r.json()) as { name: string; text: string }
+    onAttach(name, text)
+    setHits((prev) => prev.filter((h) => h.path !== p))
+  }
+
+  return (
+    <div className="tile stack">
+      <h3>Search your notes</h3>
+      {hasFolders === false ? (
+        <p className="faint">
+          Point PRISM at your Obsidian vault or a notes folder in Setup → Knowledge folders, then search
+          those notes here and attach them as sources.
+        </p>
+      ) : (
+        <>
+          <p className="faint">Searches the knowledge folders from Setup (Obsidian vaults, readings folders) — all local.</p>
+          <div className="row">
+            <input
+              type="text"
+              value={q}
+              style={{ flex: 1 }}
+              onChange={(e) => setQ(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && q.trim().length >= 2 && void search()}
+              placeholder="e.g. pairing, reinforcement, assent…"
+              aria-label="Search notes"
+            />
+            <button onClick={() => void search()} disabled={searching || q.trim().length < 2}>
+              {searching ? 'Searching…' : 'Search'}
+            </button>
+          </div>
+          {hits.map((h) => (
+            <div className="row" key={h.path} style={{ borderTop: '1px solid var(--sub-line)', paddingTop: 6 }}>
+              <div style={{ flex: 1 }}>
+                <strong>{h.name}</strong>
+                <p className="faint" style={{ margin: 0 }}>…{h.snippet}…</p>
+              </div>
+              <button onClick={() => void attach(h.path)}>Attach</button>
+            </div>
+          ))}
+        </>
+      )}
+    </div>
+  )
+}
+
+
+function BriefEditor({ slug }: { slug: string }): JSX.Element {
+  const [text, setText] = useState('')
+  const [saved, setSaved] = useState(false)
+  useEffect(() => {
+    void api.file(slug, 'brief.md').then((f) => setText(f.content === 'Not written yet.\n' ? '' : f.content)).catch(() => setText(''))
+  }, [slug])
+  return (
+    <div className="stack" style={{ gap: 6 }}>
+      <textarea
+        id="wbrief"
+        rows={5}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Your own notes for this lesson, in Markdown: must-cover points, framing you want, terms to use or avoid…"
+      />
+      <div className="row">
+        <button onClick={() => void api.saveFile(slug, 'brief.md', text).then(() => { setSaved(true); setTimeout(() => setSaved(false), 2000) })}>
+          Save brief
+        </button>
+        {saved && <span className="pill ok">saved</span>}
+      </div>
     </div>
   )
 }

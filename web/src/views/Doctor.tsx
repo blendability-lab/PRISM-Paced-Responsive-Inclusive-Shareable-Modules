@@ -89,6 +89,8 @@ export default function Doctor(): JSX.Element {
         </div>
       )}
 
+      <KnowledgeFolders />
+
       {settings && (
         <div className="tile stack">
           <h2>Voice & models</h2>
@@ -141,6 +143,63 @@ export default function Doctor(): JSX.Element {
           </div>
         </div>
       )}
+    </div>
+  )
+}
+
+
+function KnowledgeFolders(): JSX.Element {
+  const [folders, setFolders] = useState<{ path: string; exists: boolean }[]>([])
+  const [draft, setDraft] = useState('')
+
+  const refresh = (): void => {
+    void fetch('/api/kb/folders').then(async (r) => setFolders(await r.json()))
+  }
+  useEffect(refresh, [])
+
+  async function save(next: string[]): Promise<void> {
+    await fetch('/api/kb/folders', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ folders: next })
+    })
+    refresh()
+  }
+
+  return (
+    <div className="tile stack">
+      <h2>Knowledge folders</h2>
+      <p className="faint">
+        Folders PRISM may search when you're gathering sources for a lesson — your Obsidian vault, a
+        readings folder, anything with .md or .txt notes. Searched locally, never uploaded anywhere.
+      </p>
+      {folders.map((f) => (
+        <div className="row" key={f.path}>
+          <code style={{ flex: 1 }}>{f.path}</code>
+          {!f.exists && <span className="pill warn">not found</span>}
+          <button onClick={() => void save(folders.filter((x) => x.path !== f.path).map((x) => x.path))}>
+            Remove
+          </button>
+        </div>
+      ))}
+      <div className="row">
+        <input
+          type="text"
+          value={draft}
+          style={{ flex: 1 }}
+          onChange={(e) => setDraft(e.target.value)}
+          placeholder="/Users/you/Documents/Obsidian Vault"
+          aria-label="Folder path"
+          onKeyDown={(e) => e.key === 'Enter' && draft.trim() && void save([...folders.map((f) => f.path), draft.trim()]).then(() => setDraft(''))}
+        />
+        <button
+          className="primary"
+          disabled={!draft.trim()}
+          onClick={() => void save([...folders.map((f) => f.path), draft.trim()]).then(() => setDraft(''))}
+        >
+          Add folder
+        </button>
+      </div>
     </div>
   )
 }

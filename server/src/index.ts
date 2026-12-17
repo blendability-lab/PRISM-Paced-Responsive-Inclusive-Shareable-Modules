@@ -9,6 +9,9 @@ import { artifactsRouter, previewRouter } from './routes/preview.js'
 import { pronounceRouter } from './routes/pronounce.js'
 import { transcribeRouter } from './routes/transcribe.js'
 import { brandingRouter } from './routes/branding.js'
+import { kbRouter } from './routes/kb.js'
+import { reviewRouter } from './routes/review.js'
+import { chatRouter } from './routes/chat.js'
 import { brandingHooks } from './branding.js'
 import { runner } from './jobs/runner.js'
 import { wizardRouter } from './routes/wizard.js'
@@ -30,6 +33,9 @@ app.use('/api/artifacts', artifactsRouter)
 app.use('/api/voice', pronounceRouter)
 app.use('/api/transcribe', transcribeRouter)
 app.use('/api/branding', brandingRouter)
+app.use('/api/kb', kbRouter)
+app.use('/api/review', reviewRouter)
+app.use('/api/chat', chatRouter)
 app.use('/api/wizard', wizardRouter)
 app.use('/preview', previewRouter)
 

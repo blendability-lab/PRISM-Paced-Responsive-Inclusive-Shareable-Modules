@@ -2,8 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, subscribeSSE, type JobInfo, type ModuleInfo } from '../api'
 import BrandingTab from './BrandingTab'
+import ReviewTab from './ReviewTab'
+import ChatTab from './ChatTab'
 
-const TABS = ['Build', 'Preview', 'Screenshots', 'Tests', 'Downloads', 'Voice', 'Branding', 'Files'] as const
+const TABS = ['Build', 'Preview', 'Review', 'Chat', 'Screenshots', 'Tests', 'Downloads', 'Voice', 'Branding', 'Files'] as const
 type Tab = (typeof TABS)[number]
 
 const QUICK_BUILDS: [string, string[] | undefined][] = [
@@ -135,6 +137,8 @@ export default function ModuleDetail(): JSX.Element {
       {tab === 'Tests' && <TestsTab slug={slug} />}
       {tab === 'Downloads' && <DownloadsTab slug={slug} />}
       {tab === 'Voice' && <VoiceTab slug={slug} busy={busy} onStart={(s) => void start(s)} />}
+      {tab === 'Review' && <ReviewTab slug={slug} />}
+      {tab === 'Chat' && <ChatTab slug={slug} />}
       {tab === 'Branding' && <BrandingTab slug={slug} busy={busy} onRebuild={(s) => void start(s)} />}
       {tab === 'Files' && <FilesTab slug={slug} />}
     </div>
@@ -341,8 +345,8 @@ function VoiceTab({
 }
 
 function FilesTab({ slug }: { slug: string }): JSX.Element {
-  const FILES = ['script.md', 'content.py', 'draw.js', 'refs.py'] as const
-  const [name, setName] = useState<(typeof FILES)[number]>('script.md')
+  const FILES = ['brief.md', 'script.md', 'content.py', 'draw.js', 'refs.py'] as const
+  const [name, setName] = useState<(typeof FILES)[number]>('brief.md')
   const [content, setContent] = useState('')
   const [saved, setSaved] = useState(false)
 

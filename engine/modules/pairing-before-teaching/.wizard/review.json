@@ -1,0 +1,84 @@
+{
+ "ranAt": 1797539721378,
+ "criteria": [
+  {
+   "id": "built-in",
+   "name": "Inclusive content check (built in)",
+   "findings": [
+    {
+     "severity": "ok",
+     "where": "People / Miguel Diaz",
+     "quote": "Miguel Diaz: 10 years old, he/him, loves skateboarding and playing video games, wants to join the school's basketball team, supported by his parents and a BCBA named Dr. Johnson.",
+     "note": "The description starts with Miguel's interests and goals, which is appropriate."
+    },
+    {
+     "severity": "ok",
+     "where": "Scene 1",
+     "quote": "Meet Miguel, a 10-year-old who loves skateboarding and playing video games. Miguel's goal is to join the school's basketball team. His parents are his biggest supporters.",
+     "note": "The scene introduces Miguel's interests and goals positively."
+    },
+    {
+     "severity": "ok",
+     "where": "Scene 2",
+     "quote": "Pairing means associating yourself with things Miguel enjoys. Before teaching, spend time pairing to make your presence reinforcing. Miguel enjoys skateboarding and playing video games.",
+     "note": "The scene defines pairing and mentions Miguel's interests."
+    },
+    {
+     "severity": "ok",
+     "where": "Scene 3",
+     "quote": "Signs of effective pairing include Miguel approaching the RBT. Miguel hands the RBT items and stays near. This shows he associates the RBT with enjoyable activities.",
+     "note": "The scene correctly identifies signs of effective pairing."
+    },
+    {
+     "severity": "ok",
+     "where": "Scene 4",
+     "quote": "Signs of poor pairing include Miguel moving away from the RBT. Miguel protests when the RBT approaches. This shows he does not associate the RBT with enjoyable activities.",
+     "note": "The scene correctly identifies signs of poor pairing."
+    },
+    {
+     "severity": "ok",
+     "where": "Scene 5",
+     "quote": "Miguel is skateboarding and enjoying himself. The RBT watches Miguel and then joins him, following his lead. Miguel smiles and continues skateboarding with the RBT.",
+     "note": "The scene shows the RBT following Miguel's lead."
+    },
+    {
+     "severity": "ok",
+     "where": "Scene 6",
+     "quote": "Miguel is playing a video game on a tablet. The RBT sits next to him and narrates his actions without giving instructions, such as 'Miguel just got a power-up!' or 'Wow, Miguel is defeating all the enemies.'",
+     "note": "The scene shows the RBT narrating without instructions."
+    },
+    {
+     "severity": "ok",
+     "where": "Scene 7",
+     "quote": "Miguel is playing with a toy car. The RBT approaches him with a new toy but Miguel backs away. The RBT respects Miguel's space and logs the interaction.",
+     "note": "The scene shows the RBT respecting Miguel's assent."
+    },
+    {
+     "severity": "ok",
+     "where": "Scene 8",
+     "quote": "The RBT is building a positive relationship with Miguel by offering toys he enjoys and narrating his play positively without giving instructions. By doing this, the RBT is becoming a signal for good things, which helps earn instructional control.",
+     "note": "The scene explains how the RBT builds instructional control."
+    },
+    {
+     "severity": "ok",
+     "where": "Scene 9",
+     "quote": "The RBT is narrating Miguel's actions and offering new toys without demanding anything in return. This approach avoids coercion and builds mutual respect and trust.",
+     "note": "The scene explains avoiding coercion."
+    },
+    {
+     "severity": "ok",
+     "where": "Scene 10",
+     "quote": "After each session, the RBT should check in with the supervisor to report on the learner's progress and preferences. This helps the supervisor adjust the pairing plan as needed.",
+     "note": "The scene explains the importance of checking in with the supervisor."
+    },
+    {
+     "severity": "ok",
+     "where": "APPLY-IT SECTION",
+     "quote": "In real-life situations, building rapport and pairing effectively is crucial for successful teaching. This section offers scenarios to practice identifying and applying these principles.",
+     "note": "The section introduces real-life application of the principles."
+    }
+   ],
+   "summary": "The lesson effectively introduces and explains the concept of pairing and building rapport with Miguel, a 10-year-old boy who loves skateboarding and playing video games. Each scene and check-in reinforces the importance of respecting the learner's interests and assent, and avoiding coercive practices."
+  }
+ ]
+}

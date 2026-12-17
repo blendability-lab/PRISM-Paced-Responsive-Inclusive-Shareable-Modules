@@ -26,12 +26,15 @@ export interface AppSettings {
   scriptModel: string
   codeModel: string
   whisperModel: string
+  /** Folders PRISM may search for grounding notes (Obsidian vaults, etc.). */
+  kbFolders: string[]
 }
 const SETTINGS_PATH = path.join(STATE_DIR, 'settings.json')
 const DEFAULTS: AppSettings = {
   scriptModel: 'qwen2.5:14b',
   codeModel: 'qwen2.5-coder:14b',
-  whisperModel: ''
+  whisperModel: '',
+  kbFolders: []
 }
 
 export function readSettings(): AppSettings {
@@ -64,3 +67,6 @@ export const MODEL_FILES = [
 ]
 
 export const OLLAMA_URL = process.env.OLLAMA_URL || 'http://127.0.0.1:11434'
+
+export const CRITERIA_DIR = path.join(STATE_DIR, 'criteria')
+mkdirSync(CRITERIA_DIR, { recursive: true })

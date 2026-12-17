@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { MODULES_DIR } from '../config.js'
 import { openSSE } from '../sse.js'
@@ -56,6 +56,13 @@ wizardRouter.post('/:slug/intake', (req, res) => {
     return
   }
   bundle.sources = (bundle.sources ?? []).filter((s) => s.text?.trim())
+  // The author's own brief.md always rides along as a grounding source.
+  const briefPath = path.join(MODULES_DIR, req.params.slug, 'brief.md')
+  if (existsSync(briefPath)) {
+    const brief = readFileSync(briefPath, 'utf8').trim()
+    bundle.sources = bundle.sources.filter((s) => s.name !== 'Lesson brief (brief.md)')
+    if (brief && brief !== 'Not written yet.') bundle.sources.unshift({ name: 'Lesson brief (brief.md)', text: brief })
+  }
   const state = writeWizard(req.params.slug, { bundle, step: 'outline' })
   res.json(state)
 })
