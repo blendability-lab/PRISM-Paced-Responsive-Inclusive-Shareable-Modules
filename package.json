@@ -2,7 +2,7 @@
   "name": "prism",
   "version": "0.1.0",
   "private": true,
-  "description": "PRISM: Paced, Responsive, Inclusive, Shareable Modules — local-first authoring app for narrated, accessible explainer lessons (GUI + local-AI wizard around the explainer-pipeline engine).",
+  "description": "PRISM: Paced, Responsive, Inclusive, Shareable Modules \u2014 local-first authoring app for narrated, accessible explainer lessons (GUI + local-AI wizard around the explainer-pipeline engine).",
   "workspaces": [
     "server",
     "web"
@@ -12,6 +12,7 @@
     "build": "npm run build --workspace=server && npm run build --workspace=web",
     "start": "node server/dist/index.js",
     "test": "npm run test --workspace=server",
-    "typecheck": "npm run typecheck --workspace=server && npm run typecheck --workspace=web"
+    "typecheck": "npm run typecheck --workspace=server && npm run typecheck --workspace=web",
+    "setup": "node scripts/setup.mjs"
   }
 }

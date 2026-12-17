@@ -12,6 +12,7 @@ function slugify(title: string): string {
 
 export default function Dashboard(): JSX.Element {
   const [modules, setModules] = useState<ModuleInfo[] | null>(null)
+  const [setupNeeded, setSetupNeeded] = useState(0)
   const [error, setError] = useState('')
   const [creating, setCreating] = useState(false)
   const [title, setTitle] = useState('')
@@ -19,6 +20,7 @@ export default function Dashboard(): JSX.Element {
 
   const refresh = (): void => {
     api.modules().then(setModules).catch((e) => setError(e.message))
+    api.doctor().then((c) => setSetupNeeded(c.filter((x) => !x.ok && !x.optional).length)).catch(() => undefined)
   }
   useEffect(refresh, [])
 
@@ -62,6 +64,19 @@ export default function Dashboard(): JSX.Element {
           <p className="faint">
             Creates a draft module and opens the wizard: sources → script → scenes → build.
           </p>
+        </div>
+      )}
+
+      {setupNeeded > 0 && (
+        <div className="tile row spread" role="alert">
+          <div>
+            <strong>Finish setup first</strong>
+            <p className="faint" style={{ margin: 0 }}>
+              {setupNeeded} item{setupNeeded > 1 ? 's' : ''} to fix before lessons can build — one-click fixes on the Setup page
+              (or run <code>npm run setup</code> in a terminal).
+            </p>
+          </div>
+          <Link className="btn primary" to="/doctor">Open Setup →</Link>
         </div>
       )}
 

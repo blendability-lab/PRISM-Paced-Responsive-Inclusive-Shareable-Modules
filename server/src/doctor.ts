@@ -156,7 +156,8 @@ export async function applyFix(id: string, onLine: (l: string) => void): Promise
   if (id === 'venv' || id === 'pydeps') {
     if (!existsSync(ENGINE_PYTHON)) {
       onLine('Creating engine/.venv …')
-      const sys = which('python3') || '/usr/bin/python3'
+      const sys =
+        which('python3') || which('python') || (process.platform === 'win32' ? 'python' : '/usr/bin/python3')
       const mk = await run(sys, ['-m', 'venv', '.venv'], { cwd: ENGINE_DIR, onLine })
       if (mk.code !== 0) return false
     }

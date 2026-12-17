@@ -11,7 +11,10 @@ export const WEB_DIST = path.join(REPO_ROOT, 'web', 'dist')
 
 export const PORT = Number(process.env.PRISM_PORT || 4100)
 
-export const ENGINE_PYTHON = path.join(ENGINE_DIR, '.venv', 'bin', 'python')
+export const ENGINE_PYTHON =
+  process.platform === 'win32'
+    ? path.join(ENGINE_DIR, '.venv', 'Scripts', 'python.exe')
+    : path.join(ENGINE_DIR, '.venv', 'bin', 'python')
 export const MODULES_DIR = path.join(ENGINE_DIR, 'modules')
 export const BUILD_DIR = path.join(ENGINE_DIR, 'build')
 export const MODELS_DIR = path.join(ENGINE_DIR, 'models')

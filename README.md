@@ -36,32 +36,51 @@ packaging) in a web app with:
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org) 18+, Python 3.10+, FFmpeg,
-LibreOffice, and [Ollama](https://ollama.com) (for the wizard).
+Install these first (macOS commands shown; Linux equivalents work the same way):
+
+| What | Why | macOS |
+|---|---|---|
+| [Node.js](https://nodejs.org) 18+ | runs the app | `brew install node` |
+| Python 3.10+ | runs the lesson pipeline | `brew install python` (or python.org) |
+| FFmpeg | audio conversion | `brew install ffmpeg` |
+| LibreOffice | tagged-PDF quick notes | `brew install --cask libreoffice` |
+| [Ollama](https://ollama.com) | local AI for the wizard | `brew install ollama` |
+
+Then:
 
 ```bash
 git clone https://github.com/blendability-lab/PRISM-Paced-Responsive-Inclusive-Shareable-Modules prism
 cd prism
 npm install
-npm run build
+npm run setup      # the setup wizard: checks everything, fixes what it can
 npm start          # → http://127.0.0.1:4100
 ```
 
-Open **Setup** in the app and press the Fix buttons — they create the Python
-environment, download the voice model (~350 MB, one time), and install the
-test browser. When every row is green, open the example lesson
-(`one-trial-at-a-time`) and press **Full build**.
+`npm run setup` builds the app, then creates the Python environment, installs
+the Python packages, downloads the narration voice model (~350 MB, one time),
+and installs the test browser — printing exactly what still needs you, with
+copy-paste commands. Run it again any time; `npm run setup -- --check` only
+reports. The same checks and Fix buttons live on the app's **Setup** page,
+and the dashboard points you there on first run.
 
-For the wizard, pull the two local models once:
+When every row is green, open the example lesson (`one-trial-at-a-time`) and
+press **Full build** — a few minutes later you'll have a finished, tested
+lesson with all its packages.
+
+For the wizard, pull the two local models once (any Ollama models work —
+pick them on the Setup page):
 
 ```bash
 ollama pull qwen2.5:14b        # writing
 ollama pull qwen2.5-coder:14b  # drawing plans
 ```
 
-For audio-script transcription: `brew install whisper-cpp` and download a
-model, e.g.
+Optional, for audio-script transcription: `brew install whisper-cpp`, then
+download a model, e.g.
 `curl -L --create-dirs -o ~/.cache/whisper/ggml-base.en.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin`
+
+Developed and tested on macOS (Apple Silicon); Linux should work as-is.
+Windows is untested — WSL is the safest route.
 
 ## How a lesson gets made
 
@@ -99,8 +118,8 @@ scripts/  sync-engine.sh — pull engine updates from the working copy
 
 ## Atrium
 
-PRISM is also an [Atrium](https://github.com/Tech-Inclusion-Pro) module: Atrium
-spawns the PRISM server and embeds this UI. Point Atrium at a non-default
+Atrium is entirely optional — PRISM is a standalone web app. For Atrium users
+there's a PRISM module: Atrium spawns this server and embeds the UI. Point Atrium at a non-default
 location with `~/.config/Atrium/prism.json`: `{"repoPath": "/path/to/prism"}`.
 
 ## License
